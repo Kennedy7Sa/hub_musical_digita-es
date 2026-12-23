@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escola de saxofone</title>
+<meta name="description" content="Digitação dos saxofones soprano, alto, tenor e barítono, treino e aulas para melhorar a sonoridade, com afinador.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;600;800&display=swap">
+<style>
+/* layout: escolha do saxofone no topo, abas, e em cada aba a pauta à esquerda e as teclas à direita; azul = mão esquerda, laranja = mão direita */
+:root{--bg:#e9eff2;--card:#fff;--fg:#16212c;--mut:#55657a;--line:#cfd9e1;--acc:#0f766e;--on:#fff;--left:#6aa9f0;--right:#f2a23d;--metal:#cdd3da;--good:#157a48;--bad:#b3362c;--fd:'Fraunces',Georgia,serif;--fb:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f171d;--card:#17232c;--fg:#e8eff4;--mut:#9bb0bf;--line:#2a3b47;--acc:#4fd1c0;--on:#0a1a18;--metal:#46535f;--good:#62c795;--bad:#f08a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f171d;--card:#17232c;--fg:#e8eff4;--mut:#9bb0bf;--line:#2a3b47;--acc:#4fd1c0;--on:#0a1a18;--metal:#46535f;--good:#62c795;--bad:#f08a80;color-scheme:dark}
+html{background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--fb)}
+main{max-width:960px;margin:auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+h1{font:700 1.9rem/1.1 var(--fd);margin:0}h2{font:700 1.2rem var(--fd);margin:0 0 6px}h3{font:700 1rem var(--fb);margin:12px 0 4px}p{margin:4px 0}
+.mut{color:var(--mut);font-size:.9rem}
+.back{font-weight:600;color:var(--acc);text-decoration:none;justify-self:start}.back:hover{text-decoration:underline}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+button,select{font:600 .9rem var(--fb);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:40px}
+.seg button{border:0;border-radius:0}
+button[aria-pressed="true"]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--right);outline-offset:1px}
+button:disabled{opacity:.5;cursor:default}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+.staffbox{background:#fff;border-radius:10px;overflow:hidden;color:#000}
+.big{font:700 2.4rem/1 var(--fd);margin:8px 0 2px}
+.dg{display:flex;justify-content:center}.dg svg{width:100%;max-width:300px;max-height:460px}
+.legend{font-size:.82rem;color:var(--mut);text-align:center}
+.dot{display:inline-block;width:.9em;height:.9em;border-radius:50%;border:2px solid var(--fg);vertical-align:-1px}.dot.l{background:var(--left)}.dot.r{background:var(--right)}
+.k{cursor:pointer}
+#nb{display:flex;flex-wrap:wrap;gap:5px}#nb button{min-width:64px;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}td.w{white-space:nowrap}
+tbody tr{cursor:pointer}
+.msg{min-height:2.6em;font-weight:600}.ok{color:var(--good)}.bad{color:var(--bad)}
+.lessons{display:flex;flex-wrap:wrap;gap:6px}
+ul.chk{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}ul.chk li{display:flex;gap:8px;align-items:flex-start}
+.pace{width:140px;height:140px;border-radius:50%;background:var(--acc);opacity:.85;margin:10px auto;transition:transform linear;display:grid;place-items:center;color:var(--on);font-weight:800;text-align:center;padding:10px}
+canvas{width:100%;height:170px;display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.meter{position:relative;height:26px;background:var(--bg);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.meter i{position:absolute;top:0;bottom:0;width:4px;background:var(--fg);left:50%;transition:left .08s}
+.meter b{position:absolute;top:0;bottom:0;left:41%;width:18%;background:var(--good);opacity:.3}
+.bigread{font:700 2.6rem/1 var(--fd)}
+label.inl{display:inline-flex;gap:6px;align-items:center}
+.foot a{font-weight:600}
+input[type=range]{width:160px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../index.html">← Todos os instrumentos</a>
+<header><h1>Escola de saxofone</h1><p class="mut">Digitação, treino e aulas para melhorar a sonoridade.</p></header>
+<div class="row"><div class="seg" id="inst"></div><div class="seg" id="acc"></div></div>
+<p class="mut" id="trans"></p>
+<nav id="tabs"></nav>
+<div id="view" style="display:grid;gap:14px"></div>
+<p class="mut foot"><a class="back" href="../index.html#apoie">Gostou? Ajude a manter o site com um Pix.</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+/* ---------- instrumentos ---------- */
+const INST={sop:{n:'Soprano',k:'Si♭',T:2,d:'uma segunda maior abaixo'},alto:{n:'Alto',k:'Mi♭',T:9,d:'uma sexta maior abaixo'},ten:{n:'Tenor',k:'Si♭',T:14,d:'uma nona maior abaixo (oitava + segunda maior)'},bar:{n:'Barítono',k:'Mi♭',T:21,d:'uma oitava + sexta maior abaixo'}};
+const LO=58,HI=89;
+const S={inst:'alto',acc:'b',tab:'notas',w:67,up:false};
+try{const o=JSON.parse(localStorage.getItem('sax')||'{}');if(INST[o.inst])S.inst=o.inst;if(o.acc==='b'||o.acc==='#')S.acc=o.acc}catch(e){}
+const save=()=>{try{localStorage.setItem('sax',JSON.stringify({inst:S.inst,acc:S.acc}))}catch(e){}};
+const T=()=>INST[S.inst].T;
+const SH=['c','c#','d','d#','e','f','f#','g','g#','a','a#','b'],FL=['c','db','d','eb','e','f','f#','g','ab','a','bb','b'],PT={c:'Dó',d:'Ré',e:'Mi',f:'Fá',g:'Sol',a:'Lá',b:'Si'};
+function spell(m){const n=(S.acc==='b'?FL:SH)[((m%12)+12)%12],oct=Math.floor(m/12)-1,l=n[0],a=n.slice(1);return{l,a,oct,key:n+'/'+oct,pt:PT[l]+(a==='b'?'♭':a==='#'?'♯':'')+oct}}
+const nm=m=>spell(m).pt,real=w=>w-T();
+/* ---------- digitação (nota escrita) ---------- */
+const FG={};
+const six=['1','2','3','4','5','6'];
+function def(m,p,alt){FG[m]={p:new Set(p),alt:(alt||[]).map(a=>new Set(a))}}
+def(58,[...six,'Bb']);def(59,[...six,'B']);def(60,[...six,'C']);def(61,[...six,'Cs']);
+def(62,six);def(63,[...six,'Eb']);def(64,['1','2','3','4','5']);def(65,['1','2','3','4']);def(66,['1','2','3','5']);
+def(67,['1','2','3']);def(68,['1','2','3','Gs']);def(69,['1','2']);def(70,['1','sBb'],[['1','bis']]);def(71,['1']);def(72,['2'],[['1','sC']]);def(73,[]);
+for(let m=62;m<=73;m++){const b=FG[m];def(m+12,['O',...b.p],b.alt.map(a=>['O',...a]))}
+def(86,['O','pD']);def(87,['O','pD','pEb']);def(88,['O','pD','pEb','sE']);def(89,['O','pD','pEb','pF','sE']);
+const same=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));
+const matches=(set,w)=>[FG[w].p,...FG[w].alt].some(x=>same(set,x));
+const KORDER=['O','1','2','3','bis','4','5','6','Gs','Cs','B','Bb','C','Eb','sBb','sC','sE','pD','pEb','pF'];
+const KPT={O:'oitava (polegar)',1:'1',2:'2',3:'3',bis:'bis',4:'4',5:'5',6:'6',Gs:'Sol♯',Cs:'Dó♯ grave',B:'Si grave',Bb:'Si♭ grave',C:'Dó grave',Eb:'Mi♭ grave',sBb:'Si♭ lateral',sC:'Dó lateral',sE:'Mi lateral',pD:'palma Ré',pEb:'palma Mi♭',pF:'palma Fá'};
+const L=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:String(a[0]??'');
+const kdesc=s=>s.size?L(KORDER.filter(k=>s.has(k)).map(k=>KPT[k])):'nenhuma (todas abertas)';
+/* ---------- desenho das teclas ---------- */
+const KEYS={O:{k:'c',a:[70,96,13],h:'L',out:['oitava',70,124]},
+ pD:{k:'r',a:[214,70,70,20],h:'L',t:'palma Ré'},pEb:{k:'r',a:[214,94,70,20],h:'L',t:'palma Mi♭'},pF:{k:'r',a:[214,118,70,20],h:'L',t:'palma Fá'},sE:{k:'r',a:[214,146,70,20],h:'L',t:'lateral Mi'},
+ 1:{k:'c',a:[168,168,14],h:'L',t:'1'},2:{k:'c',a:[168,208,14],h:'L',t:'2'},3:{k:'c',a:[168,248,14],h:'L',t:'3'},bis:{k:'c',a:[124,188,8],h:'L',out:['bis',112,192,'end']},
+ Gs:{k:'r',a:[62,262,62,20],h:'L',t:'Sol♯'},Cs:{k:'r',a:[62,286,62,20],h:'L',t:'Dó♯'},B:{k:'r',a:[62,310,62,20],h:'L',t:'Si'},Bb:{k:'r',a:[62,334,62,20],h:'L',t:'Si♭'},
+ 4:{k:'c',a:[168,300,14],h:'R',t:'4'},5:{k:'c',a:[168,340,14],h:'R',t:'5'},6:{k:'c',a:[168,380,14],h:'R',t:'6'},
+ sBb:{k:'r',a:[214,270,70,20],h:'R',t:'lateral Si♭'},sC:{k:'r',a:[214,294,70,20],h:'R',t:'lateral Dó'},C:{k:'r',a:[214,396,70,20],h:'R',t:'Dó'},Eb:{k:'r',a:[214,420,70,20],h:'R',t:'Mi♭'}};
+function sax(p,o={}){
+ const ST='stroke="var(--fg)" stroke-width="2"';
+ let s=`<svg viewBox="0 0 330 460" role="img" aria-label="Teclas do saxofone"><rect x="148" y="64" width="40" height="372" rx="20" fill="var(--metal)" ${ST}/>`;
+ const cap=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="10" fill="var(--mut)">${t}</text>`;
+ s+=cap(93,254,'mindinho esq.')+cap(249,64,'palma e lateral')+cap(249,388,'mindinho dir.');
+ for(const id of KORDER){const K=KEYS[id],on=p.has(id),ring=o.target&&o.target.has(id)&&!on,fill=on?(K.h==='L'?'var(--left)':'var(--right)'):'var(--card)',tc=on?'#10202e':'var(--fg)';let g='';
+  if(K.k==='c'){const[x,y,r]=K.a;if(ring)g+=`<circle cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="var(--fg)" stroke-width="3" stroke-dasharray="4 3"/>`;
+   g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${ST}/>`;if(K.t)g+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="${tc}">${K.t}</text>`;g+=`<circle cx="${x}" cy="${y}" r="${r+8}" fill="transparent"/>`}
+  else{const[x,y,w,h]=K.a;if(ring)g+=`<rect x="${x-4}" y="${y-4}" width="${w+8}" height="${h+8}" rx="${h/2+4}" fill="none" stroke="var(--fg)" stroke-width="3" stroke-dasharray="4 3"/>`;
+   g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="${fill}" ${ST}/><text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${tc}">${K.t}</text><rect x="${x-4}" y="${y-4}" width="${w+8}" height="${h+8}" fill="transparent"/>`}
+  if(K.out)g+=`<text x="${K.out[1]}" y="${K.out[2]}" text-anchor="${K.out[3]||'middle'}" font-size="11" font-weight="700" fill="var(--fg)">${K.out[0]}</text>`;
+  s+=o.inter?`<g data-k="${id}" class="k">${g}</g>`:g}
+ return s+'</svg>'}
+const legend='<p class="legend"><span class="dot l"></span> mão esquerda &nbsp; <span class="dot r"></span> mão direita &nbsp; (os dedos 1 a 6 ficam nas teclas de madrepérola)</p>';
+/* ---------- som ---------- */
+let ac;const A=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();return ac};
+function tone(m,dur=1.2,env){const c=A(),t=c.currentTime,f=440*2**((m-69)/12);
+ const o=c.createOscillator();o.setPeriodicWave(c.createPeriodicWave(new Float32Array(10),Float32Array.from([0,1,.7,.55,.4,.3,.22,.16,.1,.07])));o.frequency.value=f;
+ const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(4500,f*7);lp.Q.value=.6;
+ const g=c.createGain();
+ if(env){g.gain.setValueCurveAtTime(Float32Array.from(env),t,dur)}else{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.06);g.gain.setValueAtTime(.3,t+Math.max(.07,dur-.15));g.gain.linearRampToValueAtTime(0,t+dur)}
+ o.connect(lp).connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.05);return o}
+const play=(w,dur,env)=>tone(real(w)+(S.up?12:0),dur,env);
+function tick(acc){const c=A(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.value=acc?1500:1000;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.07)}
+/* ---------- pauta ---------- */
+function staff(el,w){
+ el.innerHTML='';
+ if(!window.Vex){el.textContent='A pauta não carregou. Verifique a conexão.';return}
+ const F=Vex.Flow,W=Math.max(240,el.clientWidth||300),r=new F.Renderer(el,F.Renderer.Backends.SVG);r.resize(W,215);const ctx=r.getContext();
+ const st=new F.Stave(10,66,W-20);st.addClef('treble').setContext(ctx).draw();
+ const n=spell(w),sn=new F.StaveNote({clef:'treble',keys:[n.key],duration:'w'});if(n.a)sn.addModifier(new F.Accidental(n.a),0);
+ const v=new F.Voice({num_beats:4,beat_value:4}).setStrict(false).addTickables([sn]);new F.Formatter().joinVoices([v]).format([v],W-90);v.draw(ctx,st)}
+/* ---------- estrutura ---------- */
+const TABS=[['notas','Notas'],['tabela','Tabela'],['treino','Treino'],['som','Sonoridade'],['afinador','Afinador']];
+let cleanup=()=>{};
+function topUI(){
+ $('inst').innerHTML=Object.entries(INST).map(([k,v])=>`<button data-k="${k}" aria-pressed="${S.inst===k}">${v.n} (${v.k})</button>`).join('');
+ $('inst').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.inst=b.dataset.k;save();render()});
+ $('acc').innerHTML=[['b','♭'],['#','♯']].map(([k,t])=>`<button data-k="${k}" aria-pressed="${S.acc===k}">${t}</button>`).join('');
+ $('acc').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.acc=b.dataset.k;save();render()});
+ const i=INST[S.inst];$('trans').textContent=`Saxofone ${i.n.toLowerCase()} em ${i.k}: a nota escrita soa ${i.d}. A digitação é a mesma nos quatro saxofones, e a pauta usa sempre a clave de sol.`;
+ $('tabs').innerHTML=TABS.map(([k,t])=>`<button data-t="${k}" aria-pressed="${S.tab===k}">${t}</button>`).join('');
+ $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render()})}
+function render(){cleanup();cleanup=()=>{};topUI();const v=$('view');({notas:viewNotas,tabela:viewTable,treino:viewQuiz,som:viewSound,afinador:viewTuner})[S.tab](v)}
+const clampW=w=>Math.max(LO,Math.min(HI,w));
+/* ---------- Notas ---------- */
+let alt=0;
+function viewNotas(v){
+ v.innerHTML=`<section class="two"><div class="card"><div id="nst" class="staffbox"></div><div class="big" id="nnm"></div><p class="mut" id="nre"></p><p id="ntip" style="margin-top:6px"></p><div class="row" style="margin-top:8px"><button id="hear">▶ Ouvir</button><button id="prev">← Mais grave</button><button id="next">Mais aguda →</button></div>
+ <label class="inl mut" style="margin-top:8px"><input type="checkbox" id="up" ${S.up?'checked':''}> Ouvir uma oitava acima (para alto-falante pequeno)</label></div>
+ <div class="card"><div class="dg" id="ndg"></div>${legend}<div class="row" id="alts" style="justify-content:center"></div></div></section>
+ <section class="card"><h2>Escolha uma nota escrita</h2><div id="nb"></div></section>`;
+ $('nb').innerHTML=Array.from({length:HI-LO+1},(_,i)=>`<button data-w="${LO+i}">${nm(LO+i)}</button>`).join('');
+ $('nb').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.w=+b.dataset.w;alt=0;nUpd();play(S.w)});
+ $('prev').onclick=()=>{S.w=clampW(S.w-1);alt=0;nUpd();play(S.w)};$('next').onclick=()=>{S.w=clampW(S.w+1);alt=0;nUpd();play(S.w)};$('hear').onclick=()=>play(S.w);
+ $('up').onchange=e=>{S.up=e.target.checked};
+ nUpd();}
+function nUpd(){if(!$('nst'))return;const f=FG[S.w],sets=[f.p,...f.alt],cur=sets[alt]||f.p;
+ staff($('nst'),S.w);$('nnm').textContent=nm(S.w);$('nre').textContent=`Som real no ${INST[S.inst].n.toLowerCase()}: ${nm(real(S.w))}`;
+ $('ndg').innerHTML=sax(cur);$('ntip').innerHTML=`<b>Aperte:</b> ${kdesc(cur)}.`;
+ $('alts').innerHTML=sets.length>1?sets.map((s,i)=>`<button data-i="${i}" aria-pressed="${alt===i}">${i?'Alternativa '+i:'Principal'}</button>`).join(''):'';
+ $('alts').querySelectorAll('button').forEach(b=>b.onclick=()=>{alt=+b.dataset.i;nUpd()});
+ document.querySelectorAll('#nb button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===S.w))}
+/* ---------- Tabela ---------- */
+function viewTable(v){
+ v.innerHTML=`<section class="card"><h2>Tabela de digitação</h2><p class="mut">Toque em uma linha para ver e ouvir a nota.</p><div class="scroll"><table><thead><tr><th>Escrita</th><th>Som real</th><th>Teclas</th><th>Alternativa</th></tr></thead><tbody>${Array.from({length:HI-LO+1},(_,i)=>{const w=LO+i,f=FG[w];return`<tr tabindex="0" data-w="${w}"><td class="w"><b>${nm(w)}</b></td><td class="w">${nm(real(w))}</td><td>${kdesc(f.p)}</td><td>${f.alt.map(kdesc).join(' · ')||'—'}</td></tr>`}).join('')}</tbody></table></div></section>`;
+ v.querySelectorAll('tbody tr').forEach(r=>{r.onclick=()=>{S.w=+r.dataset.w;alt=0;S.tab='notas';render();play(S.w);scrollTo(0,0)};r.onkeydown=e=>{if(e.key==='Enter')r.click()}})}
+/* ---------- Treino ---------- */
+const POOLS=[['Registro grave e médio',58,73],['Com a chave de oitava',74,85],['Agudos (palma)',86,89],['Todas',58,89]];
+let Q={pool:0,w:67,mine:new Set(),ok:0,tot:0,hint:false,done:false,msg:''};
+function viewQuiz(v){
+ v.innerHTML=`<section class="card"><h2>Treino de digitação</h2><p class="mut">Toque nas teclas do desenho para montar a digitação da nota escrita. Quando estiver certo, a próxima nota aparece.</p><div class="row" id="qp"></div></section><div id="qv"></div>`;
+ $('qp').innerHTML=POOLS.map(([t],i)=>`<button data-i="${i}" aria-pressed="${Q.pool===i}">${t}</button>`).join('');
+ $('qp').querySelectorAll('button').forEach(b=>b.onclick=()=>{Q.pool=+b.dataset.i;Q.ok=Q.tot=0;viewQuiz(v)});
+ qNext()}
+function qNext(){const[,a,b]=POOLS[Q.pool];let w;do{w=a+Math.floor(Math.random()*(b-a+1))}while(b>a&&w===Q.w);Q.w=w;Q.mine=new Set();Q.hint=false;Q.done=false;Q.first=true;Q.msg='';qDraw()}
+function qDraw(){const qv=$('qv');if(!qv)return;
+ qv.innerHTML=`<section class="two"><div class="card"><div id="qst" class="staffbox"></div><div class="big">${nm(Q.w)}</div><p class="mut">Som real no ${INST[S.inst].n.toLowerCase()}: ${nm(real(Q.w))}</p><div class="row" style="margin-top:8px"><button id="qh" aria-pressed="${Q.hint}">Dica</button><button id="qs">Outra nota</button><button id="qe">▶ Ouvir</button></div><p class="msg ${Q.cls||''}" id="qm" aria-live="polite">${Q.msg||`Acertos sem dica: ${Q.ok} de ${Q.tot}`}</p></div>
+ <div class="card"><div class="dg" id="qdg">${sax(Q.mine,{inter:true,target:Q.hint?FG[Q.w].p:null})}</div>${legend}</div></section>`;
+ staff($('qst'),Q.w);
+ $('qdg').onclick=e=>{const g=e.target.closest('[data-k]');if(!g||Q.done)return;const k=g.dataset.k;Q.mine.has(k)?Q.mine.delete(k):Q.mine.add(k);
+  if(matches(Q.mine,Q.w)){play(Q.w,.6);Q.tot++;if(!Q.hint)Q.ok++;Q.msg='Certo!';Q.cls='ok';Q.done=true;qDraw();setTimeout(()=>{if($('qv')&&Q.done){Q.cls='';qNext()}},1000)}
+  else{Q.cls='';$('qdg').innerHTML=sax(Q.mine,{inter:true,target:Q.hint?FG[Q.w].p:null})}};
+ $('qh').onclick=()=>{Q.hint=!Q.hint;qDraw()};$('qs').onclick=qNext;$('qe').onclick=()=>play(Q.w)}
+/* ---------- Sonoridade ---------- */
+const LESS=[['emb','Embocadura e bocal'],['res','Respiração e apoio'],['nl','Notas longas'],['har','Harmônicos'],['art','Articulação'],['vib','Vibrato e equipamento'],['rot','Rotina de 15 min']];
+let lesson='emb';
+function viewSound(v){
+ v.innerHTML=`<section class="card"><h2>Aulas de sonoridade</h2><p class="mut">Sonoridade é o timbre: som cheio, firme e afinado. Ela vem do ar, da embocadura e da escuta, não dos dedos. Estas aulas são um guia de estudo. Um professor corrige o que um aplicativo não vê.</p><div class="lessons" id="ls"></div></section><section class="card" id="lp"></section>
+ <section class="card"><h2>Metrônomo</h2><div class="row"><button id="mt" aria-pressed="false">▶ Iniciar</button><label class="inl">Andamento <input type="range" id="bpm" min="40" max="120" value="60"> <b id="bv">60</b></label></div></section>`;
+ $('ls').innerHTML=LESS.map(([k,t])=>`<button data-k="${k}" aria-pressed="${lesson===k}">${t}</button>`).join('');
+ $('ls').querySelectorAll('button').forEach(b=>b.onclick=()=>{lesson=b.dataset.k;cleanup();viewSound(v)});
+ const L1=LP[lesson];$('lp').innerHTML=L1.html();L1.init&&L1.init();
+ let mt=null;const stopM=()=>{clearInterval(mt);mt=null;if($('mt')){$('mt').setAttribute('aria-pressed','false');$('mt').textContent='▶ Iniciar'}};
+ $('bpm').oninput=e=>{$('bv').textContent=e.target.value;if(mt){stopM();startM()}};
+ const startM=()=>{let n=0;tick(true);mt=setInterval(()=>tick(++n%4===0),60000/$('bpm').value);$('mt').setAttribute('aria-pressed','true');$('mt').textContent='■ Parar'};
+ $('mt').onclick=()=>mt?stopM():startM();
+ cleanup=()=>{stopM();cleanupLesson()}}
+let cleanupLesson=()=>{};
+const LP={
+emb:{html:()=>`<h2>Embocadura e bocal</h2>
+<h3>Montagem</h3><ul class="chk"><li>•<span>Lábio inferior sobre os dentes de baixo, mostrando só um pouco do vermelho do lábio, como uma almofada para a palheta.</span></li><li>•<span>Dentes de cima apoiados no bocal, sem morder.</span></li><li>•<span>Cantos da boca levemente para cima e firmes, queixo liso (sem franzir nem sorrir demais).</span></li><li>•<span>Posição do bocal: o lábio inferior fica perto do ponto onde a palheta encosta no bocal. Para achar, passe uma tira de papel entre a palheta e o bocal.</span></li></ul>
+<h3>Teste do bocal sozinho (com a palheta)</h3><p>Sopre só no bocal, sem o saxofone. Uma referência comum de nota: <b>soprano Dó, alto Lá, tenor Sol, barítono Ré</b>. A altura exata varia, e meio tom para cima ou para baixo é normal. Use o afinador para ver a nota.</p><ul class="chk"><li>•<span><b>Muito agudo:</b> você deve estar mordendo o bocal.</span></li><li>•<span><b>Muito grave:</b> a embocadura está frouxa, firme mais os cantos.</span></li><li>•<span>Não olhe o afinador antes de começar a nota. Assim você descobre onde sua nota sai naturalmente.</span></li></ul>
+<p class="mut">Se o som sair assoviado, abafado ou com muito chiado, pode ser palheta, bocal ou ajuste da boca. Peça a um professor para olhar.</p><button id="goT">Abrir o afinador</button>`,init:()=>{$('goT').onclick=()=>{S.tab='afinador';render()}}},
+res:{html:()=>`<h2>Respiração e apoio</h2><p>Encha de ar o tórax e a barriga, e solte o ar de forma contínua, com a barriga trabalhando. O som e o ataque dependem de uma coluna de ar constante.</p>
+<div class="pace" id="pc" aria-live="polite">Pronto?</div><div class="row" style="justify-content:center"><button id="pb">▶ Começar (inspire 4 s, solte 8 s)</button></div>
+<h3>Como praticar</h3><ul class="chk"><li>•<span>Solte o ar como se soprasse a nota: forte e estável, sem tremer.</span></li><li>•<span>Depois repita com o saxofone, uma nota longa, mantendo o mesmo fluxo.</span></li><li>•<span>Pare se sentir tontura. Respire normalmente e descanse.</span></li></ul>`,
+ init:()=>{let id=null,t0=0;const pc=$('pc'),pb=$('pb');const stop=()=>{clearInterval(id);id=null;pc.style.transition='none';pc.style.transform='scale(1)';pc.textContent='Pronto?';pb.textContent='▶ Começar (inspire 4 s, solte 8 s)'};
+  cleanupLesson=stop;
+  pb.onclick=()=>{if(id)return stop();t0=performance.now();pb.textContent='■ Parar';let ph=-1;id=setInterval(()=>{const t=((performance.now()-t0)/1000)%12,p=t<4?0:1;if(p!==ph){ph=p;pc.style.transition=`transform ${p?8:4}s linear`;pc.style.transform=p?'scale(.7)':'scale(1.5)';pc.textContent=p?'Solte o ar':'Inspire'}},100);}}},
+nl:{html:()=>`<h2>Notas longas</h2><p>Segure cada nota por 8 segundos, com o som igual do começo ao fim. Comece pela nota escrita <b>Sol</b> e vá descendo. Ouça o modelo e tente igualar o volume e a afinação. No Afinador você mede a sua.</p>
+<div class="two"><div><div class="row" id="nseq"></div><div class="row" style="margin-top:8px"><div class="seg" id="npat"></div></div><div class="row" style="margin-top:8px"><button id="nplay">▶ Ouvir modelo (8 s)</button></div>
+<canvas id="ncv" width="600" height="170"></canvas><p class="mut">A linha mostra o volume que você deve fazer. O ponto acompanha o modelo.</p></div><div><div id="nst" class="staffbox"></div><p class="msg" id="ninfo"></p><div class="dg" id="ndg"></div></div></div>
+<h3>Roteiro</h3><ul class="chk"><li>•<span>Sol, Fá, Mi, Ré, Dó (escritos), 8 s cada, com 4 s de descanso.</span></li><li>•<span>Depois suba a oitava com a chave de oitava (Sol5 a Dó5).</span></li><li>•<span>Observe se o som some, treme ou fica mais agudo conforme acaba o ar.</span></li></ul>
+<button id="goT2">Medir minha nota no afinador</button>`,
+ init:()=>{const SEQ=[67,65,64,62,60,79,77,76,74,72];let w=67,pat='flat',raf=0,o=null;
+  const ENV={flat:n=>Array.from({length:n},(_,i)=>.28),swell:n=>Array.from({length:n},(_,i)=>.04+.3*Math.sin(Math.PI*i/(n-1))),soft:n=>Array.from({length:n},()=>.1)};
+  const NAMES={flat:'Constante',swell:'Cresce e diminui',soft:'Suave (piano)'};
+  const draw=(pos)=>{const cv=$('ncv');if(!cv)return;const c=cv.getContext('2d'),cs=getComputedStyle(document.documentElement),W=cv.width,H=cv.height,e=ENV[pat](100);c.clearRect(0,0,W,H);
+   c.strokeStyle=cs.getPropertyValue('--acc');c.lineWidth=4;c.beginPath();e.forEach((y,i)=>{const X=20+i*(W-40)/99,Y=H-20-y/.34*(H-40);i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke();
+   if(pos!=null){const i=Math.min(99,Math.floor(pos*99)),X=20+i*(W-40)/99,Y=H-20-e[i]/.34*(H-40);c.fillStyle=cs.getPropertyValue('--right');c.beginPath();c.arc(X,Y,9,0,7);c.fill()}};
+  const upd=()=>{$('nseq').innerHTML=SEQ.map(x=>`<button data-w="${x}" aria-pressed="${x===w}">${nm(x)}</button>`).join('');$('nseq').querySelectorAll('button').forEach(b=>b.onclick=()=>{w=+b.dataset.w;stop();upd()});
+   $('npat').innerHTML=Object.entries(NAMES).map(([k,t])=>`<button data-k="${k}" aria-pressed="${pat===k}">${t}</button>`).join('');$('npat').querySelectorAll('button').forEach(b=>b.onclick=()=>{pat=b.dataset.k;stop();upd()});
+   staff($('nst'),w);$('ninfo').textContent=`Escrito ${nm(w)}, soa ${nm(real(w))}. Aperte: ${kdesc(FG[w].p)}.`;$('ndg').innerHTML=sax(FG[w].p);draw(null)};
+  const stop=()=>{cancelAnimationFrame(raf);try{o&&o.stop()}catch(e){}o=null;$('nplay').textContent='▶ Ouvir modelo (8 s)';draw(null)};
+  cleanupLesson=stop;
+  $('nplay').onclick=()=>{if(o)return stop();o=play(w,8,ENV[pat](200));$('nplay').textContent='■ Parar';const t0=performance.now(),f=()=>{const p=(performance.now()-t0)/8000;if(p>=1){stop();return}draw(p);raf=requestAnimationFrame(f)};f()};
+  $('goT2').onclick=()=>{S.tab='afinador';render()};upd()}},
+har:{html:()=>`<h2>Harmônicos (série do Si♭ grave)</h2><p>Mantenha <b>sempre o dedilhado do Si♭ grave</b> e mude só o ar e a posição da língua e da garganta para tirar cada nota da série. Isso treina o controle do ar e deixa o som mais firme. É difícil no começo: vá devagar e peça orientação do professor.</p>
+<div class="two"><div><div class="row" id="hch"></div><div class="row" style="margin-top:8px"><button id="hall">▶ Tocar a série</button></div><div id="hst" class="staffbox" style="margin-top:8px"></div><p class="msg" id="hinfo"></p></div><div><div class="dg" id="hdg"></div><p class="legend">Dedilhado fixo: Si♭ grave</p></div></div>
+<h3>Dica</h3><p class="mut">Toque o Fá agudo (linha superior da pauta, com a chave de oitava). Depois dedilhe o Si♭ grave sem a chave de oitava e tente igualar o Fá que acabou de tocar. Mantenha a garganta quase parada ao trocar de registro e treine diante de um espelho.</p>`,
+ init:()=>{const P=[[58,'1ª (fundamental)'],[70,'2ª (oitava)'],[77,'3ª (décima segunda)'],[82,'4ª (duas oitavas)'],[86,'5ª (tende a sair baixa)'],[89,'6ª']];let sel=1,tm=[];
+  const upd=()=>{$('hch').innerHTML=P.map(([m,t],i)=>`<button data-i="${i}" aria-pressed="${sel===i}">${nm(m)}</button>`).join('');$('hch').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;upd();play(P[sel][0],1.4)});
+   staff($('hst'),P[sel][0]);$('hinfo').textContent=`${P[sel][1]}: escrito ${nm(P[sel][0])}, soa ${nm(real(P[sel][0]))}.`;$('hdg').innerHTML=sax(FG[58].p)};
+  cleanupLesson=()=>tm.forEach(clearTimeout);
+  $('hall').onclick=()=>{tm.forEach(clearTimeout);tm=P.map(([m],i)=>setTimeout(()=>{sel=i;upd();play(m,1.3)},i*1500))};upd()}},
+art:{html:()=>`<h2>Articulação e ataque</h2><p>A língua só inicia a nota: o som continua graças ao ar, que não para entre uma nota e outra.</p><ul class="chk"><li>•<span>Pronuncie "tu" ou "du", encostando a ponta da língua na ponta da palheta, e solte.</span></li><li>•<span>Mantenha o ar contínuo, como se a língua só "abrisse e fechasse" a passagem.</span></li><li>•<span>Treine uma nota repetida: quatro notas curtas, depois quatro ligadas, com o metrônomo em 60.</span></li><li>•<span>Se o ataque estoura ou chia, diminua a força da língua e aumente o ar.</span></li></ul>`},
+vib:{html:()=>`<h2>Vibrato e equipamento</h2><h3>Vibrato</h3><p>Só depois de ter uma nota longa firme e afinada. É um movimento suave e regular da mandíbula, que varia um pouco a altura da nota. Comece lento (por exemplo, quatro ondas por tempo a 60) e depois aumente.</p><h3>Equipamento</h3><ul class="chk"><li>•<span>Palheta: iniciantes costumam começar com as mais macias (números baixos). Troque quando o som ficar abafado ou difícil.</span></li><li>•<span>Guarde a palheta em um estojo reto, sem entortar.</span></li><li>•<span>Limpe o saxofone por dentro depois de tocar e verifique se as sapatilhas não vazam.</span></li><li>•<span>Bocal e palheta mudam muito o timbre. Peça conselho ao professor antes de comprar.</span></li></ul>`},
+rot:{html:()=>{const k='sax-rot-'+new Date().toISOString().slice(0,10);let d={};try{d=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}
+ const it=[['Bocal sozinho','2 min'],['Respiração 4 e 8','2 min'],['Notas longas','5 min'],['Harmônicos','3 min'],['Escala ou música','3 min']];
+ return `<h2>Rotina de 15 minutos</h2><p class="mut">Marque o que fez hoje. As marcas ficam salvas neste aparelho.</p><ul class="chk" id="rl">${it.map(([t,m],i)=>`<li><label class="inl"><input type="checkbox" data-i="${i}" ${d[i]?'checked':''}> <b>${t}</b> <span class="mut">(${m})</span></label></li>`).join('')}</ul><p class="mut">Praticar pouco todo dia rende mais do que muito de vez em quando.</p>`},
+ init:()=>{const k='sax-rot-'+new Date().toISOString().slice(0,10);$('rl').querySelectorAll('input').forEach(c=>c.onchange=()=>{let d={};try{d=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}d[c.dataset.i]=c.checked;try{localStorage.setItem(k,JSON.stringify(d))}catch(e){}})}}};
+/* ---------- Afinador ---------- */
+function detect(buf,sr){let r=0;for(let i=0;i<buf.length;i++)r+=buf[i]*buf[i];r=Math.sqrt(r/buf.length);if(r<0.008)return{f:0,rms:r};
+ const n=buf.length,maxLag=Math.min(Math.floor(sr/55),n>>1),minLag=Math.floor(sr/1500),cm=new Float32Array(maxLag+2);let run=0;cm[0]=1;
+ for(let t=1;t<=maxLag;t++){let s=0;for(let i=0;i<n-maxLag;i++){const x=buf[i]-buf[i+t];s+=x*x}run+=s;cm[t]=s*t/run}
+ let t=minLag;while(t<maxLag){if(cm[t]<0.15){while(t+1<maxLag&&cm[t+1]<cm[t])t++;break}t++}
+ if(t>=maxLag)return{f:0,rms:r};const a=cm[t-1],b=cm[t],c=cm[t+1],den=2*(2*b-a-c),sh=den?(c-a)/den:0;return{f:sr/(t+sh),rms:r}}
+let TU={ref:440};
+function viewTuner(v){
+ v.innerHTML=`<section class="card"><h2>Afinador e nota longa</h2><p class="mut">Toque uma nota longa perto do microfone. O afinador mostra a nota que soa, a nota escrita no seu saxofone e quanto ela está alta ou baixa. Ao parar, você recebe um resumo da estabilidade.</p>
+ <div class="row"><button id="tg">● Ligar microfone</button><label class="inl">Lá = <select id="tr"><option>440</option><option>442</option><option>443</option></select> Hz</label></div><p class="msg" id="tmsg" aria-live="polite"></p></section>
+ <section class="two"><div class="card"><div class="bigread" id="tn">—</div><p class="mut" id="tw">Nota escrita no seu saxofone: —</p><div class="meter" aria-hidden="true"><b></b><i id="tneedle"></i></div><p class="mut" id="tc">Toque uma nota para começar.</p></div><div class="card"><canvas id="tcv" width="600" height="170"></canvas><p class="mut">Linha de altura (± 50 cents) e barras de volume. A faixa verde é a afinação certa (±10 cents).</p></div></section>
+ <section class="card" id="tsum" hidden></section>`;
+ $('tr').value=TU.ref;$('tr').onchange=e=>TU.ref=+e.target.value;
+ let stream=null,an=null,ctx=null,id=null,data=[],buf=null,t0=0;
+ const stop=()=>{clearInterval(id);id=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(ctx){try{ctx.close()}catch(e){}ctx=null}if($('tg'))$('tg').textContent='● Ligar microfone'};
+ cleanup=stop;
+ const graph=()=>{const cv=$('tcv');if(!cv)return;const c=cv.getContext('2d'),cs=getComputedStyle(document.documentElement),W=cv.width,H=cv.height,now=performance.now(),span=10000;c.clearRect(0,0,W,H);
+  c.fillStyle=cs.getPropertyValue('--good');c.globalAlpha=.18;c.fillRect(0,H/2-H*10/100*.9,W,H*20/100*.9);c.globalAlpha=1;c.strokeStyle=cs.getPropertyValue('--line');c.beginPath();c.moveTo(0,H/2);c.lineTo(W,H/2);c.stroke();
+  const pts=data.filter(d=>now-d.t<span);c.strokeStyle=cs.getPropertyValue('--acc');c.lineWidth=3;c.beginPath();let pen=false;
+  for(const d of pts){const x=W-(now-d.t)/span*W;if(d.f){const y=H/2-Math.max(-50,Math.min(50,d.cents))/50*(H/2-10);pen?c.lineTo(x,y):c.moveTo(x,y);pen=true}else pen=false}c.stroke();
+  c.fillStyle=cs.getPropertyValue('--right');for(const d of pts){const x=W-(now-d.t)/span*W,h=Math.min(1,d.rms*8)*(H*.35);c.fillRect(x,H-h,3,h)}};
+ const summary=()=>{const el=$('tsum'),vo=data.filter(d=>d.f);if(vo.length<30){el.hidden=false;el.innerHTML='<h2>Resumo</h2><p>Não ouvi uma nota longa o bastante. Toque pelo menos 2 segundos, perto do microfone.</p>';return}
+  const m=vo.reduce((a,d)=>a+d.cents,0)/vo.length,sd=Math.sqrt(vo.reduce((a,d)=>a+(d.cents-m)**2,0)/vo.length),rm=vo.reduce((a,d)=>a+d.rms,0)/vo.length,cv=Math.sqrt(vo.reduce((a,d)=>a+(d.rms-rm)**2,0)/vo.length)/rm,sec=(vo[vo.length-1].t-vo[0].t)/1000;
+  const aff=Math.abs(m)<=10?'afinada':m>0?`alta (cerca de +${Math.round(m)} cents)`:`baixa (cerca de ${Math.round(m)} cents)`;
+  const est=sd<6?'Altura muito firme.':sd<12?'Altura boa, dá para firmar mais.':'A altura oscilou bastante. Procure manter a embocadura e o fluxo de ar iguais.';
+  const vol=cv<.2?'Volume constante.':cv<.4?'Volume com pequenas variações.':'Volume irregular. Apoie o ar do começo ao fim da nota.';
+  el.hidden=false;el.innerHTML=`<h2>Resumo da sua nota</h2><ul class="chk"><li>•<span>Duração: cerca de ${sec.toFixed(1)} s.</span></li><li>•<span>Média: ${aff}.</span></li><li>•<span>${est}</span></li><li>•<span>${vol}</span></li></ul><p class="mut">É uma estimativa feita pelo microfone, boa para acompanhar sua evolução. Ruído e eco atrapalham.</p>`};
+ $('tg').onclick=async()=>{if(id){stop();summary();$('tmsg').textContent='';return}
+  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('sem suporte');
+   stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+   ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();const src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=4096;src.connect(an);buf=new Float32Array(an.fftSize);data=[];$('tsum').hidden=true;
+   $('tg').textContent='■ Parar e ver resumo';$('tmsg').textContent='Ouvindo…';
+   id=setInterval(()=>{an.getFloatTimeDomainData(buf);const r=detect(buf,ctx.sampleRate),now=performance.now();let cents=0;
+    if(r.f){const nr=Math.round(69+12*Math.log2(r.f/TU.ref));cents=(69+12*Math.log2(r.f/TU.ref)-nr)*100;     $('tn').textContent=nmS(nr);const wr=nr+T();$('tw').textContent=wr>=LO-3&&wr<=HI+3?`Nota escrita no seu saxofone: ${nmS(wr)}`:'Nota escrita no seu saxofone: fora da extensão normal';
+     $('tc').textContent=`${r.f.toFixed(1)} Hz · ${cents>0?'+':''}${Math.round(cents)} cents ${Math.abs(cents)<=10?'(afinada)':cents>0?'(alta)':'(baixa)'}`;$('tneedle').style.left=(50+Math.max(-50,Math.min(50,cents))*.9)+'%'}
+    data.push({t:now,f:r.f,cents,rms:r.rms});if(data.length>1200)data.shift();graph()},50)}
+  catch(e){stop();$('tmsg').innerHTML='<span class="bad">Não consegui usar o microfone.</span> Permita o acesso quando o navegador pedir. Em uma visualização dentro de outro aplicativo ele pode ficar bloqueado: abra o site direto no navegador.'}}}
+const nmS=m=>spell(m).pt;
+addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(()=>{if(S.tab==='notas')nUpd();if(S.tab==='treino'&&$('qst'))staff($('qst'),Q.w)},200)});
+render();
+</script>
+</body>
+</html>

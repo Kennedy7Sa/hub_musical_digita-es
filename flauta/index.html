@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flauta doce para crianças</title>
+<meta name="description" content="Aprenda a digitação da flauta doce com músicas fáceis, jogos e estrelas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* layout: título e opções no topo, abas grandes, e em cada aba a pauta à esquerda e a flauta (buracos) à direita; mão esquerda azul, mão direita laranja */
+:root{--bg:#e6f3fb;--card:#fff;--fg:#14283a;--mut:#4d6376;--line:#c4d8e6;--acc:#1b6fd8;--on:#fff;--good:#177a45;--star:#e0a400;--left:#5aa2f5;--right:#f6a640;--wood:#e0b27c;--hole:#4a3320;--fd:'Baloo 2','Trebuchet MS',system-ui,sans-serif;--fb:'Nunito',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b27;--card:#162a3a;--fg:#eaf3fa;--mut:#9cb3c4;--line:#2a4256;--acc:#6db3ff;--on:#0a1620;--good:#5fd39a;--star:#ffcd3c;--wood:#cf9d63;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1b27;--card:#162a3a;--fg:#eaf3fa;--mut:#9cb3c4;--line:#2a4256;--acc:#6db3ff;--on:#0a1620;--good:#5fd39a;--star:#ffcd3c;--wood:#cf9d63;color-scheme:dark}
+html{background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--fb)}
+main{max-width:960px;margin:auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+h1{font:700 2.2rem/1.1 var(--fd);margin:0}h2{font:700 1.3rem var(--fd);margin:0 0 6px}p{margin:4px 0}
+.mut{color:var(--mut);font-size:.9rem;font-weight:400}
+.top{display:flex;align-items:center;gap:12px}.back{font-weight:800;color:var(--acc);text-decoration:none}.back:hover{text-decoration:underline}
+#tot{margin-left:auto;font-weight:800;color:var(--star);font-size:1.2rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+button{font:800 1rem var(--fb);color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 16px;cursor:pointer;min-height:44px}
+.seg button{border:0;border-radius:0}
+button[aria-pressed="true"]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+.big{font:700 3rem/1 var(--fd);margin:8px 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}nav button{padding:10px 4px}
+.staffbox{background:#fff;border-radius:12px;overflow:hidden;color:#000}
+.dg{display:flex;justify-content:center}.dg svg{width:100%;max-width:170px;max-height:360px}
+.legend{font-size:.85rem;color:var(--mut);text-align:center}
+.dot{display:inline-block;width:.9em;height:.9em;border-radius:50%;border:2px solid var(--fg);vertical-align:-1px}.dot.l{background:var(--left)}.dot.r{background:var(--right)}
+.hole{cursor:pointer}
+.songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.song{text-align:left;display:grid;gap:2px}.song small{font-weight:400;opacity:.85}
+.msg{min-height:3.2em;font-weight:700}
+.bar{height:14px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--good)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.grid button{display:grid;justify-items:center;gap:2px}.grid svg{height:130px;width:auto}
+.opt{font-size:1.2rem}.ok{color:var(--good)}
+.help{font-size:.9rem}
+details{color:var(--mut);font-size:.9rem}summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="back" href="../index.html">← Todos os instrumentos</a><span id="tot" aria-label="Total de estrelas"></span></div>
+<header><h1>Flauta doce</h1><p class="mut">Aprenda uma notinha de cada vez, toque músicas e ganhe estrelas.</p></header>
+<div class="row"><span class="mut">Minha flauta é:</span><div class="seg" id="fing"></div></div>
+<details><summary>Como sei qual é a minha?</summary><p>Compare os buracos 4 e 5 da frente. Na flauta barroca (inglesa) o 4 é menor que o 5. Na germânica é o contrário. Na dúvida, pergunte ao professor.</p></details>
+<nav id="tabs"></nav>
+<div id="view" style="display:grid;gap:14px"></div>
+<p class="mut"><a class="back" href="../index.html#apoie">Gostou? Ajude a manter o site com um Pix.</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+/* ---------- dados ---------- */
+const NOTES=[
+ {id:'C5',pt:'Dó',midi:72,key:'c/4',acc:'',bar:[0,1,2,3,4,5,6,7]},
+ {id:'D5',pt:'Ré',midi:74,key:'d/4',acc:'',bar:[0,1,2,3,4,5,6]},
+ {id:'E5',pt:'Mi',midi:76,key:'e/4',acc:'',bar:[0,1,2,3,4,5]},
+ {id:'F5',pt:'Fá',midi:77,key:'f/4',acc:'',bar:[0,1,2,3,4,6,7],ger:[0,1,2,3,4]},
+ {id:'F#5',pt:'Fá♯',midi:78,key:'f#/4',acc:'#',bar:[0,1,2,3,5,6],ger:null},
+ {id:'G5',pt:'Sol',midi:79,key:'g/4',acc:'',bar:[0,1,2,3]},
+ {id:'A5',pt:'Lá',midi:81,key:'a/4',acc:'',bar:[0,1,2]},
+ {id:'Bb5',pt:'Si♭',midi:82,key:'bb/4',acc:'b',bar:[0,1,3,4],ger:null},
+ {id:'B5',pt:'Si',midi:83,key:'b/4',acc:'',bar:[0,1]},
+ {id:'C6',pt:'Dó agudo',midi:84,key:'c/5',acc:'',bar:[0,2]},
+ {id:'D6',pt:'Ré agudo',midi:86,key:'d/5',acc:'',bar:[2]}];
+const NOTE={};NOTES.forEach(n=>NOTE[n.id]=n);
+const DUR={1:'q',2:'h',4:'w'};
+const SONGS=[
+ {id:'pao',t:'Pãozinho quente',s:'Hot Cross Buns',m:'B5 A5 G5:2|B5 A5 G5:2|G5 G5 G5 G5|A5 A5 A5 A5|B5 A5 G5:2'},
+ {id:'luar',t:'Ao luar',s:'Au clair de la lune',m:'C5 C5 C5 D5|E5:2 D5:2|C5 E5 D5 D5|C5:4'},
+ {id:'mary',t:'Mary tinha um carneirinho',s:'Mary Had a Little Lamb',m:'E5 D5 C5 D5|E5 E5 E5:2|D5 D5 D5:2|E5 G5 G5:2|E5 D5 C5 D5|E5 E5 E5 E5|D5 D5 E5 D5|C5:4'},
+ {id:'star',t:'Brilha, brilha, estrelinha',s:'Twinkle, Twinkle',m:'C5 C5 G5 G5|A5 A5 G5:2|F5 F5 E5 E5|D5 D5 C5:2|G5 G5 F5 F5|E5 E5 D5:2|G5 G5 F5 F5|E5 E5 D5:2|C5 C5 G5 G5|A5 A5 G5:2|F5 F5 E5 E5|D5 D5 C5:2'},
+ {id:'ode',t:'Ode à Alegria',s:'Beethoven, versão fácil',m:'E5 E5 F5 G5|G5 F5 E5 D5|C5 C5 D5 E5|E5 D5 D5:2|E5 E5 F5 G5|G5 F5 E5 D5|C5 C5 D5 E5|D5 C5 C5:2'}];
+SONGS.forEach(s=>{s.meas=s.m.split('|').map(x=>x.split(' ').map(t=>{const [id,d='1']=t.split(':');return{id,d:DUR[d],b:+d}}));s.seq=s.meas.flat();s.used=[...new Set(s.seq.map(n=>n.id))].sort((a,b)=>NOTE[a].midi-NOTE[b].midi)});
+const LV=[
+ ['Si Lá Sol',['B5','A5','G5']],['Dó Ré Mi',['C5','D5','E5']],['Dó a Sol',['C5','D5','E5','F5','G5']],
+ ['Sol a Dó agudo',['G5','A5','B5','C6']],['Escala completa',['C5','D5','E5','F5','G5','A5','B5','C6']],
+ ['Com Fá♯ e Si♭',['F#5','Bb5','G5','A5','B5','F5'],true]];
+/* ---------- estado ---------- */
+const S={fing:'bar',tab:'notas',note:'G5',song:0,bpm:70,help:true,lvl:0,game:'dedos'};
+let P={songs:{},medals:{}};try{Object.assign(P,JSON.parse(localStorage.getItem('flauta')||'{}'))}catch(e){}
+P.songs=P.songs||{};P.medals=P.medals||{};
+const save=()=>{try{localStorage.setItem('flauta',JSON.stringify(P))}catch(e){}};
+const total=()=>Object.values(P.songs).reduce((a,b)=>a+b,0)+Object.keys(P.medals).length;
+const holes=id=>{const n=NOTE[id];return new Set(S.fing==='ger'&&n.ger!==undefined?n.ger:n.bar)};
+const avail=id=>!(S.fing==='ger'&&NOTE[id].ger===null);
+const same=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));
+const L=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:String(a[0]??'');
+function desc(h){const nm=x=>x===0?'polegar':x,c=[],o=[];for(let i=0;i<8;i++)(h.has(i)?c:o).push(nm(i));return `<b>Tampe:</b> ${L(c)}.<br><b>Deixe abertos:</b> ${o.length?L(o):'nenhum'}.`}
+/* ---------- som ---------- */
+let ac;const A=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();return ac};
+function tone(midi,dur=.8){const c=A(),t=c.currentTime,f=440*2**((midi-69)/12);
+ const o=c.createOscillator();o.setPeriodicWave(c.createPeriodicWave(new Float32Array([0,0,0,0]),new Float32Array([0,1,.1,.04])));o.frequency.value=f;
+ const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.05);g.gain.setValueAtTime(.3,t+Math.max(.06,dur-.08));g.gain.linearRampToValueAtTime(0,t+dur);
+ o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.02)}
+function tick(){const c=A(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.value=1100;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.07)}
+/* ---------- pauta ---------- */
+function staff(el,measures,hl=-1){
+ el.innerHTML='';
+ if(!window.Vex){el.textContent='A pauta não carregou. Verifique a conexão.';return}
+ const F=Vex.Flow,W=Math.max(260,el.clientWidth||300),per=measures.length>1?2:1,rows=Math.ceil(measures.length/per),avail=W-12;
+ const r=new F.Renderer(el,F.Renderer.Backends.SVG);r.resize(W,rows*118+14);const ctx=r.getContext();let idx=0;
+ measures.forEach((m,mi)=>{
+  const row=Math.floor(mi/per),col=mi%per,w=per===1?avail:(col===0?avail*.56:avail*.44),x=6+(col===0?0:avail*.56);
+  const st=new F.Stave(x,row*118+22,w);if(col===0)st.addClef('treble');if(mi===0&&per>1)st.addTimeSignature('4/4');st.setContext(ctx).draw();
+  const notes=m.map(n=>{const d=NOTE[n.id],sn=new F.StaveNote({clef:'treble',keys:[d.key],duration:n.d});
+   if(d.acc)sn.addModifier(new F.Accidental(d.acc),0);
+   if(idx===hl){const s={fillStyle:'#e8590c',strokeStyle:'#e8590c'};sn.setStyle(s);if(sn.setStemStyle)sn.setStemStyle(s)}
+   idx++;return sn});
+  const v=new F.Voice({num_beats:4,beat_value:4}).setStrict(false).addTickables(notes);
+  new F.Formatter().joinVoices([v]).format([v],w-(col===0?(mi===0&&per>1?80:58):26));v.draw(ctx,st)});
+}
+/* ---------- flauta (desenho) ---------- */
+function rec(closed,o={}){
+ const Y={1:100,2:135,3:170,4:222,5:257,6:292,7:327},col=h=>h<=3?'var(--left)':'var(--right)',fill=h=>closed.has(h)?col(h):'var(--hole)';
+ const ring=h=>o.target&&o.target.has(h)&&!closed.has(h);
+ const ST='stroke="var(--fg)" stroke-width="2"';
+ let s=`<svg viewBox="0 0 130 372" role="img" aria-label="Flauta doce">`;
+ s+=`<rect x="50" y="6" width="30" height="40" rx="7" fill="var(--wood)" ${ST}/><rect x="57" y="28" width="16" height="9" fill="var(--hole)"/>`;
+ s+=`<rect x="45" y="40" width="40" height="312" rx="6" fill="var(--wood)" ${ST}/><rect x="39" y="344" width="52" height="16" rx="5" fill="var(--wood)" ${ST}/>`;
+ const hit=(h,inner)=>o.inter?`<g data-h="${h}" class="hole">${inner}</g>`:inner;
+ // polegar (atrás)
+ s+=`<line x1="34" y1="92" x2="45" y2="92" ${ST} stroke-dasharray="3 3"/>`;
+ let t=`${ring(0)?`<circle cx="22" cy="92" r="18" fill="none" stroke="var(--fg)" stroke-width="3" stroke-dasharray="4 3"/>`:''}<circle cx="22" cy="92" r="12.5" fill="${fill(0)}" ${ST}/><circle cx="22" cy="92" r="21" fill="transparent"/>`;
+ s+=hit(0,t);if(!o.mini)s+=`<text x="22" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="var(--fg)">polegar</text>`;
+ for(let h=1;h<=7;h++){const y=Y[h];let c='';
+  if(h<=5){c=`${ring(h)?`<circle cx="65" cy="${y}" r="18" fill="none" stroke="var(--fg)" stroke-width="3" stroke-dasharray="4 3"/>`:''}<circle cx="65" cy="${y}" r="12.5" fill="${fill(h)}" ${ST}/><circle cx="65" cy="${y}" r="20" fill="transparent"/>`}
+  else{c=`${ring(h)?`<rect x="43" y="${y-14}" width="44" height="28" rx="14" fill="none" stroke="var(--fg)" stroke-width="3" stroke-dasharray="4 3"/>`:''}<circle cx="56" cy="${y}" r="7.5" fill="${fill(h)}" ${ST}/><circle cx="74" cy="${y}" r="7.5" fill="${fill(h)}" ${ST}/><rect x="42" y="${y-16}" width="46" height="32" fill="transparent"/>`}
+  s+=hit(h,c);if(!o.mini)s+=`<text x="100" y="${y+5}" font-size="15" font-weight="800" fill="var(--fg)">${h}</text>`}
+ return s+'</svg>'}
+const legend='<p class="legend"><span class="dot l"></span> mão esquerda (polegar, 1, 2, 3) &nbsp; <span class="dot r"></span> mão direita (4 a 7)</p>';
+/* ---------- topo ---------- */
+const TABS=[['notas','Notas'],['musicas','Músicas'],['jogo','Jogo das notas'],['tabela','Tabela']];
+function topUI(){
+ $('tot').textContent='★ '+total();
+ $('fing').innerHTML=[['bar','Barroca'],['ger','Germânica']].map(([k,t])=>`<button data-k="${k}" aria-pressed="${S.fing===k}">${t}</button>`).join('');
+ $('fing').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.fing=b.dataset.k;if(!avail(S.note))S.note='G5';if(S.fing==='ger'&&S.lvl===5)S.lvl=0;render()});
+ $('tabs').innerHTML=TABS.map(([k,t])=>`<button data-t="${k}" aria-pressed="${S.tab===k}">${t}</button>`).join('');
+ $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render()});
+}
+let run={mode:null,i:-1,mine:new Set(),timers:[],helped:false,msg:'',stars:0};
+function stopRun(){run.timers.forEach(clearTimeout);run={mode:null,i:-1,mine:new Set(),timers:[],helped:false,msg:'',stars:0}}
+function render(){stopRun();gQ=null;topUI();const v=$('view');
+ if(S.tab==='notas')viewNotas(v);else if(S.tab==='musicas')viewSongs(v);else if(S.tab==='jogo')viewGame(v);else viewTable(v)}
+/* ---------- aba Notas ---------- */
+function viewNotas(v){
+ v.innerHTML=`<section class="two"><div class="card"><div id="nst" class="staffbox"></div><div class="big" id="nnm"></div><p id="ntip"></p><div class="row" style="margin-top:8px"><button id="hear">▶ Ouvir</button><button id="prev">← Mais grave</button><button id="next">Mais aguda →</button></div></div>
+ <div class="card"><div id="ndg" class="dg"></div>${legend}</div></section>
+ <section class="card"><h2>Escolha uma nota</h2><div class="row" id="nb"></div><p class="mut" style="margin-top:8px">Sopre bem de levinho, como se dissesse "tu". Nas notas agudas, sopre ainda mais fraquinho.</p></section>`;
+ const ids=NOTES.map(n=>n.id).filter(avail);
+ $('nb').innerHTML=ids.map(id=>`<button data-n="${id}">${NOTE[id].pt}</button>`).join('');
+ $('nb').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.note=b.dataset.n;nUpd();tone(NOTE[S.note].midi)});
+ const mv=d=>{const i=ids.indexOf(S.note)+d;if(i>=0&&i<ids.length){S.note=ids[i];nUpd();tone(NOTE[S.note].midi)}};
+ $('prev').onclick=()=>mv(-1);$('next').onclick=()=>mv(1);$('hear').onclick=()=>tone(NOTE[S.note].midi);nUpd()}
+function nUpd(){if(!$('nst'))return;const n=NOTE[S.note];staff($('nst'),[[{id:S.note,d:'w',b:4}]]);$('nnm').textContent=n.pt;$('ndg').innerHTML=rec(holes(S.note));$('ntip').innerHTML=desc(holes(S.note));
+ document.querySelectorAll('#nb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===S.note))}
+/* ---------- aba Músicas ---------- */
+const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+function viewSongs(v){
+ v.innerHTML=`<section class="card"><h2>Escolha uma música</h2><div class="songs" id="sl"></div></section><section class="card" id="sd"></section>`;
+ $('sl').innerHTML=SONGS.map((s,i)=>`<button class="song" data-i="${i}" aria-pressed="${i===S.song}">${s.t}<small>${s.used.map(id=>NOTE[id].pt).join(' · ')}</small><small>${stars(P.songs[s.id]||0)}</small></button>`).join('');
+ $('sl').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.song=+b.dataset.i;render()});
+ const s=SONGS[S.song];
+ $('sd').innerHTML=`<h2>${s.t} <span class="mut">${s.s}</span></h2><div id="sst" class="staffbox"></div>
+ <div class="two" style="margin-top:12px"><div><div id="sdg" class="dg"></div>${legend}</div>
+ <div style="display:grid;gap:10px;align-content:start"><div class="msg" id="smsg" aria-live="polite"></div>
+ <div class="row"><button id="b1">▶ Ouvir a música</button><button id="b2">Tocar junto</button><button id="b3">Minha vez</button><button id="b4">Parar</button></div>
+ <div class="row"><span class="mut">Velocidade:</span><div class="seg" id="bpm"></div></div>
+ <label class="help"><input type="checkbox" id="help" ${S.help?'checked':''}> Mostrar os dedos no "Minha vez" (ajuda)</label>
+ <p class="mut">"Tocar junto" mostra as notas com cliques, sem som de flauta. Toque na sua flauta de verdade. No "Minha vez", você toca nos buracos da tela.</p></div></div>`;
+ $('bpm').innerHTML=[['Devagar',50],['Normal',70],['Rápido',95]].map(([t,b])=>`<button data-b="${b}" aria-pressed="${S.bpm===b}">${t}</button>`).join('');
+ $('bpm').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.bpm=+b.dataset.b;$('bpm').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.b===S.bpm))});
+ $('b1').onclick=()=>playSong(true);$('b2').onclick=()=>playSong(false);$('b3').onclick=startPrac;$('b4').onclick=()=>{stopRun();sUpd()};
+ $('help').onchange=e=>{S.help=e.target.checked;if(S.help&&run.mode==='prac')run.helped=true;sUpd()};
+ $('sdg').onclick=e=>{const g=e.target.closest('[data-h]');if(g)pracTap(+g.dataset.h)};
+ sUpd()}
+function sMsg(){const s=SONGS[S.song],cur=s.seq[run.i];let m='Escolha: ouvir a música, tocar junto na sua flauta ou treinar a sua vez.';
+ if(run.mode==='play')m=cur?`Agora: <b>${NOTE[cur.id].pt}</b>`:(run.msg||'Prepare-se…');
+ if(run.mode==='prac')m=cur?`Sua vez! Tampe os buracos da nota <b>${NOTE[cur.id].pt}</b>.${S.help?'<br>'+desc(holes(cur.id)):''}${run.msg?'<br>'+run.msg:''}`:'';
+ if(run.mode==='done')m=`Parabéns, você tocou a música inteira! <span style="color:var(--star)">${stars(run.stars)}</span>`;
+ $('smsg').innerHTML=m}
+function sUpd(){if(!$('sst'))return;const s=SONGS[S.song],cur=s.seq[run.i],active=run.mode==='play'||run.mode==='prac';
+ staff($('sst'),s.meas,active?run.i:-1);sDg();sMsg()}
+function sDg(){const s=SONGS[S.song],cur=s.seq[run.i];let closed=new Set(),target=null,inter=false;
+ if(run.mode==='prac'){closed=run.mine;inter=true;target=cur&&S.help?holes(cur.id):null}else if(run.mode==='play'&&cur)closed=holes(cur.id);
+ $('sdg').innerHTML=rec(closed,{target,inter})}
+function playSong(sound){stopRun();const s=SONGS[S.song],beat=60/S.bpm,at=(ms,f)=>run.timers.push(setTimeout(f,ms));
+ run.mode='play';sUpd();
+ for(let k=0;k<4;k++)at(k*beat*1000,()=>{tick();run.msg=`Prepare-se… ${4-k}`;sMsg()});
+ let t=4*beat;
+ s.seq.forEach((n,i)=>{at(t*1000,()=>{run.i=i;sUpd();if(sound)tone(NOTE[n.id].midi,n.b*beat*.92)});
+  if(!sound)for(let b=0;b<n.b;b++)at((t+b*beat)*1000,tick);t+=n.b*beat});
+ at(t*1000,()=>{stopRun();sUpd()})}
+function startPrac(){stopRun();run.mode='prac';run.i=0;run.helped=S.help;sUpd()}
+function pracTap(h){if(run.mode!=='prac')return;run.mine.has(h)?run.mine.delete(h):run.mine.add(h);pracCheck()}
+function pracCheck(){if(run.mode!=='prac')return;const s=SONGS[S.song],cur=s.seq[run.i];
+ if(cur&&same(run.mine,holes(cur.id))){tone(NOTE[cur.id].midi,.5);run.i++;run.msg='';
+  if(run.i>=s.seq.length){run.stars=run.helped?2:3;P.songs[s.id]=Math.max(P.songs[s.id]||0,run.stars);save();run.mode='done';run.i=-1;topUI();sUpd();
+   const b=$('sl').querySelector(`[data-i="${S.song}"] small:last-child`);if(b)b.textContent=stars(P.songs[s.id]);return}
+  const nx=s.seq[run.i];if(same(run.mine,holes(nx.id))){run.msg='Mesma digitação: segure os dedos!';run.timers.push(setTimeout(pracCheck,800))}
+  sUpd()}else sDg()}
+/* ---------- aba Jogo ---------- */
+let G={ok:0,q:null,mine:new Set(),hint:false,tried:false,opts:[],bad:new Set(),done:false},gQ=null;
+function viewGame(v){
+ const lv=LV.map((l,i)=>[l,i]).filter(([l])=>!(l[2]&&S.fing==='ger'));
+ v.innerHTML=`<section class="card"><h2>Jogo das notas</h2><div class="row"><div class="seg" id="gm"></div></div>
+ <div class="row" id="gl" style="margin-top:8px"></div><p class="mut" style="margin-top:8px">Acerte 10 notas do nível para ganhar uma medalha.</p></section><div id="gv" style="display:grid;gap:14px"></div>`;
+ $('gm').innerHTML=[['dedos','Tocar a nota'],['nome','Qual é a nota?']].map(([k,t])=>`<button data-k="${k}" aria-pressed="${S.game===k}">${t}</button>`).join('');
+ $('gm').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.game=b.dataset.k;G.ok=0;viewGame(v)});
+ $('gl').innerHTML=lv.map(([l,i])=>`<button data-i="${i}" aria-pressed="${S.lvl===i}">${l[0]}${P.medals[i]?' ★':''}</button>`).join('');
+ $('gl').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.lvl=+b.dataset.i;G.ok=0;viewGame(v)});
+ G.ok=0;gNext()}
+function gNext(){const pool=LV[S.lvl][1].filter(avail);let n;do{n=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&n===G.q);
+ G.q=gQ=n;G.mine=new Set();G.hint=false;G.tried=false;G.done=false;G.bad=new Set();G.msg='';
+ const all=NOTES.map(x=>x.id).filter(avail).filter(x=>x!==n).sort(()=>Math.random()-.5).slice(0,3);G.opts=[n,...all].sort(()=>Math.random()-.5);gDraw()}
+function gDraw(){const n=NOTE[G.q],d=S.game==='dedos';
+ const left=d?`<div id="gst" class="staffbox"></div><div class="big">${n.pt}</div><p class="mut">Toque nos buracos que você tampa para tocar esta nota.</p><div class="row" style="margin-top:8px"><button id="gh" aria-pressed="${G.hint}">Dica</button><button id="gs">Outra nota</button></div>`
+  :`<p class="big" style="font-size:1.6rem">Qual nota usa estes dedos?</p><div class="row" id="go">${G.opts.map(id=>`<button class="opt" data-n="${id}" ${G.bad.has(id)?'disabled':''}>${NOTE[id].pt}</button>`).join('')}</div>`;
+ const bar=Math.min(G.ok,10)*10;
+ $('gv').innerHTML=`<section class="two"><div class="card">${left}</div><div class="card"><div class="dg" id="gdg">${rec(d?G.mine:holes(G.q),{inter:d,target:d&&G.hint?holes(G.q):null})}</div>${legend}</div></section>
+ <section class="card"><div class="bar"><i style="width:${bar}%"></i></div><p class="msg" id="gmsg" aria-live="polite">${G.msg||`Acertos: ${Math.min(G.ok,10)} de 10`}</p></section>`;
+ if(d){gStaff();$('gdg').onclick=e=>{const g=e.target.closest('[data-h]');if(g&&!G.done)gTap(+g.dataset.h)};$('gh').onclick=()=>{G.hint=!G.hint;gDraw()};$('gs').onclick=gNext}
+ else document.querySelectorAll('#go button').forEach(b=>b.onclick=()=>gPick(b.dataset.n))}
+function gStaff(){const e=$('gst');if(e)staff(e,[[{id:G.q,d:'w',b:4}]])}
+function gScore(first){let m;if(first){G.ok++;m='Muito bem!';if(G.ok===10&&!P.medals[S.lvl]){P.medals[S.lvl]=true;save();topUI();m='Medalha conquistada! Você acertou 10 notas.'}}else m='Muito bem! Esta tinha dica ou erro, então não vale ponto.';G.msg=m;gDraw();G.done=true;setTimeout(()=>{if(gQ===G.q)gNext()},900)}
+function gTap(h){G.mine.has(h)?G.mine.delete(h):G.mine.add(h);if(same(G.mine,holes(G.q))){tone(NOTE[G.q].midi,.5);gScore(!G.hint&&!G.tried)}else{$('gdg').innerHTML=rec(G.mine,{inter:true,target:G.hint?holes(G.q):null})}}
+function gPick(id){if(G.done)return;if(id===G.q){tone(NOTE[id].midi,.5);gScore(!G.tried)}else{G.tried=true;G.bad.add(id);G.msg='Quase! Olhe os dedos e tente de novo.';gDraw()}}
+/* ---------- aba Tabela ---------- */
+function viewTable(v){
+ const ids=NOTES.map(n=>n.id).filter(avail);
+ v.innerHTML=`<section class="card"><h2>Tabela de digitação</h2><p class="mut">Toque em uma nota para ver e ouvir. ${S.fing==='ger'?'Na germânica só o Fá muda. Fá♯ e Si♭ aparecem apenas na barroca.':''}</p>${legend}<div class="grid" id="gr"></div></section>`;
+ $('gr').innerHTML=ids.map(id=>`<button data-n="${id}">${rec(holes(id),{mini:true})}<span>${NOTE[id].pt}</span></button>`).join('');
+ $('gr').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.note=b.dataset.n;S.tab='notas';render();tone(NOTE[S.note].midi);scrollTo(0,0)})}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S.tab==='notas')nUpd();if(S.tab==='musicas')sUpd();if(S.tab==='jogo')gStaff()},200)});
+render();
+</script>
+</body>
+</html>
