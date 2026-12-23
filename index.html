@@ -3,258 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Escola de tuba</title>
-<meta name="description" content="Aprenda a digitação da tuba em Si bemol e em Dó, nas claves de fá e de sol.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;600&display=swap">
+<title>Escola de música</title>
+<meta name="description" content="Aprenda a digitação de tuba e flauta doce, com sons, treino, músicas e jogos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;800&display=swap">
 <style>
-/* layout: controles no topo, partitura + tuba lado a lado (empilha no celular), teclado de notas abaixo */
-:root{--bg:#eef1f4;--card:#fff;--fg:#17202b;--mut:#5b6777;--line:#d5dbe3;--acc:#1f5f8b;--on:#fff;--brass:#b98518;--ok:#1d7a4a;--bad:#b3362c;--fd:'Fraunces',Georgia,serif;--fb:'Inter',system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--card:#19212b;--fg:#e8edf3;--mut:#9aa7b8;--line:#2d3947;--acc:#6db3e0;--on:#0b1218;--brass:#e3b04b;--ok:#62c795;--bad:#f08a80;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10151c;--card:#19212b;--fg:#e8edf3;--mut:#9aa7b8;--line:#2d3947;--acc:#6db3e0;--on:#0b1218;--brass:#e3b04b;--ok:#62c795;--bad:#f08a80;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--fb)}
-main{max-width:940px;margin:auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-h1{font:700 1.8rem/1.1 var(--fd);margin:0}h2{font:700 1.15rem var(--fd);margin:0 0 6px}p{margin:4px 0}
-.mut{color:var(--mut);font-size:.87rem}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
-button{font:600 .9rem var(--fb);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
-.seg button{border:0;border-radius:0}
-button[aria-pressed="true"]{background:var(--acc);color:var(--on)}
-button:focus-visible{outline:3px solid var(--brass);outline-offset:-3px}
-nav button{flex:1}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
-#staff{background:#fff;border-radius:8px;display:flex;justify-content:center;overflow:hidden}
-#name{font:700 2.2rem var(--fd);margin-top:8px}
-#three{height:380px;touch-action:none;cursor:grab}
-#three canvas{display:block}
-.valves{display:flex;gap:12px;justify-content:center;margin:8px 0}
-.v{width:58px;height:58px;border-radius:50%;border:3px solid var(--brass);display:grid;place-content:center;font:700 1.3rem var(--fd);background:var(--card);color:var(--fg);padding:0}
-.v.on,.v[aria-pressed="true"]{background:var(--brass);color:#17202b}
-.fg{text-align:center;font-size:.72rem;color:var(--mut)}
-#keys{display:flex;flex-wrap:wrap;gap:5px}#keys button{min-width:62px;font-variant-numeric:tabular-nums}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-tbody tr{cursor:pointer}
-#fb{font-weight:600;min-height:1.5em}
+/* layout: título curto no topo e dois cartões grandes lado a lado, um por instrumento; o terceiro avisa que vêm mais */
+:root{--bg:#f1efe9;--card:#fff;--fg:#1c2430;--mut:#586272;--line:#d9d6cc;--brass:#a8741a;--sky:#1b6fd8;--teal:#0f766e;--fd:'Baloo 2','Trebuchet MS',system-ui,sans-serif;--fb:'Nunito',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161d;--card:#1b222c;--fg:#eceff4;--mut:#a3adbc;--line:#2c3644;--brass:#e3b04b;--sky:#6db3ff;--teal:#4fd1c0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161d;--card:#1b222c;--fg:#eceff4;--mut:#a3adbc;--line:#2c3644;--brass:#e3b04b;--sky:#6db3ff;--teal:#4fd1c0;color-scheme:dark}
+html{background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--fb)}
+main{max-width:960px;margin:auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+h1{font:700 2.4rem/1.1 var(--fd);margin:0}h2{font:700 1.5rem/1.1 var(--fd);margin:0}p{margin:4px 0}.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.inst{display:grid;gap:8px;align-content:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;color:inherit;text-decoration:none;min-width:0}
+a.inst:hover,a.inst:focus-visible{border-color:var(--c);outline:none}
+.pic{height:170px;display:grid;place-items:center}.pic img,.pic svg{max-height:100%;max-width:100%}
+.go{font-weight:800;color:var(--c)}
+.soon{border-style:dashed;align-content:center;text-align:center;color:var(--mut)}
+.t{--c:var(--brass)}.f{--c:var(--sky)}.s{--c:var(--teal)}
+.foot{font-size:.85rem}
+.apoie{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+.qr{background:#fff;padding:10px;border-radius:12px;width:180px;height:180px}.qr svg{display:block;width:100%;height:100%}
+.pixcode{display:block;width:100%;font:.8rem/1.3 ui-monospace,Menlo,monospace;color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px;resize:none;height:8.5em}
+.cp{font:800 1rem var(--fb);color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 16px;cursor:pointer;min-height:44px;justify-self:start}
+.cp:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.apoie>div+div{display:grid;gap:8px}
+@media(max-width:560px){.apoie{grid-template-columns:minmax(0,1fr);justify-items:center}.apoie>div+div{width:100%}}
 </style>
-<style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
 <main>
-<header><h1>Escola de tuba</h1><p class="mut">Digitação na clave de fá e de sol, para tuba em Si♭ e em Dó.</p></header>
-<div class="row" id="opts"></div>
-<nav class="row" id="tabs"></nav>
-<p class="mut" id="clefinfo"></p>
-<section class="two" id="stage">
-  <div class="card">
-    <div id="staff"></div>
-    <div id="name"></div>
-    <p class="mut" id="sounds"></p>
-    <div class="row"><button id="play">▶ Ouvir nota</button><button id="prev">← Mais grave</button><button id="next">Mais aguda →</button></div>
-  </div>
-  <div class="card">
-    <div id="three"></div>
-    <div class="row" style="justify-content:center"><button id="zoom" aria-pressed="false">Aproximar válvulas</button></div>
-    <div class="valves" id="valves"></div>
-    <p id="how" style="text-align:center"></p>
-  </div>
+<header><h1>Escola de música</h1><p class="mut">Aprenda a digitação do seu instrumento, ouça cada nota e treine com músicas, jogos e aulas.</p></header>
+<section class="grid">
+<a class="inst t" href="tuba/index.html"><div class="pic"><img src="tuba/tuba.png" alt="Tuba" width="190" height="170"></div><h2>Tuba</h2><p class="mut">Tuba em Si♭ e em Dó, claves de fá e de sol, modelo 3D e treino.</p><span class="go">Abrir →</span></a>
+<a class="inst f" href="flauta/index.html"><div class="pic"><svg viewBox="0 0 130 372" role="img" aria-label="Flauta doce" height="170"><rect x="50" y="6" width="30" height="40" rx="7" fill="#e0b27c" stroke="currentColor" stroke-width="3"/><rect x="45" y="40" width="40" height="312" rx="6" fill="#e0b27c" stroke="currentColor" stroke-width="3"/><rect x="39" y="344" width="52" height="16" rx="5" fill="#e0b27c" stroke="currentColor" stroke-width="3"/><g stroke="currentColor" stroke-width="3"><circle cx="22" cy="92" r="12.5" fill="#5aa2f5"/><circle cx="65" cy="100" r="12.5" fill="#5aa2f5"/><circle cx="65" cy="135" r="12.5" fill="#5aa2f5"/><circle cx="65" cy="170" r="12.5" fill="#5aa2f5"/><circle cx="65" cy="222" r="12.5" fill="#4a3320"/><circle cx="65" cy="257" r="12.5" fill="#4a3320"/><circle cx="56" cy="292" r="7.5" fill="#4a3320"/><circle cx="74" cy="292" r="7.5" fill="#4a3320"/><circle cx="56" cy="327" r="7.5" fill="#4a3320"/><circle cx="74" cy="327" r="7.5" fill="#4a3320"/></g></svg></div><h2>Flauta doce</h2><p class="mut">Para crianças: músicas fáceis, jogos e estrelas.</p><span class="go">Abrir →</span></a>
+<a class="inst s" href="sax/index.html"><div class="pic"><svg viewBox="0 0 180 180" role="img" aria-label="Saxofone" height="170"><path d="M30 22 Q58 12 66 36 L66 118 Q66 158 106 158 Q136 158 138 128 L138 100" fill="none" stroke="#c9972b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="138" cy="96" rx="22" ry="9" fill="#e0b24d" stroke="#8a6414" stroke-width="3"/><path d="M30 22 L12 30" stroke="#2a2f3a" stroke-width="9" stroke-linecap="round"/><g fill="#2a2f3a"><circle cx="66" cy="58" r="4.5"/><circle cx="66" cy="78" r="4.5"/><circle cx="66" cy="98" r="4.5"/><circle cx="66" cy="124" r="4.5"/></g></svg></div><h2>Saxofone</h2><p class="mut">Soprano, alto, tenor e barítono: digitação, treino e aulas de sonoridade com afinador.</p><span class="go">Abrir →</span></a>
+<div class="inst soon"><h2>Mais instrumentos</h2><p>Em breve.</p></div>
 </section>
-<section class="card" id="v-study"><h2>Notas</h2><div id="keys"></div></section>
-<section class="card" id="v-chart" hidden><h2>Tabela de dedilhado</h2><p class="mut">Toque em uma linha para ver e ouvir a nota.</p><div class="scroll" id="table"></div></section>
-<section class="card" id="v-quiz" hidden><h2>Treino</h2><p>Aperte as válvulas da nota mostrada na pauta (nenhuma = solta) e confira.</p><div class="row"><button id="check">Conferir</button><button id="skip">Próxima nota</button></div><p id="fb" role="status"></p><p class="mut" id="score"></p></section>
-<section class="card" id="v-course" hidden><h2>Curso para iniciantes</h2><div class="row" id="lessons"></div><div id="lesson"></div></section>
-<!-- BANNER: depois da aprovação no AdSense, cole aqui o bloco de anúncio que ele gerar -->
-<p class="mut">Numeração das oitavas: Dó4 é o dó central. As alternativas de dedilhado podem mudar a afinação, então confira com um afinador.</p>
-</main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
+<section class="apoie" id="apoie"><div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 49" shape-rendering="crispEdges" role="img" aria-label="QR code Pix" class="segno"><path class="qrline" stroke="#000" d="M0 0.5h7m3 0h2m2 0h1m2 0h1m6 0h2m1 0h2m1 0h1m1 0h2m2 0h2m2 0h1m1 0h7m-49 1h1m5 0h1m6 0h1m1 0h1m1 0h2m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m5 0h1m-49 1h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h1m2 0h4m2 0h1m2 0h1m2 0h6m3 0h2m1 0h1m1 0h3m1 0h1m-49 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h1m2 0h1m4 0h1m2 0h1m6 0h1m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-49 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h8m1 0h1m1 0h2m1 0h1m2 0h2m4 0h1m1 0h3m1 0h1m-49 1h1m5 0h1m1 0h2m1 0h2m7 0h3m3 0h1m1 0h1m3 0h1m1 0h1m2 0h2m3 0h1m5 0h1m-49 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-41 1h2m1 0h1m1 0h1m4 0h3m1 0h1m3 0h1m1 0h1m2 0h2m4 0h1m1 0h1m-40 1h1m1 0h5m2 0h3m5 0h2m3 0h6m2 0h1m2 0h4m1 0h2m2 0h5m-47 1h1m2 0h3m2 0h1m2 0h2m1 0h4m1 0h1m5 0h1m2 0h1m1 0h1m1 0h2m2 0h2m3 0h2m1 0h2m1 0h1m-48 1h3m1 0h3m2 0h2m1 0h1m2 0h2m1 0h2m3 0h1m2 0h2m1 0h1m1 0h1m2 0h3m1 0h1m2 0h2m2 0h1m2 0h1m-48 1h4m2 0h1m6 0h1m2 0h2m1 0h2m2 0h1m1 0h3m1 0h4m1 0h1m3 0h2m1 0h4m1 0h2m-47 1h1m2 0h2m3 0h2m5 0h1m1 0h1m1 0h5m3 0h3m1 0h1m2 0h3m1 0h3m3 0h3m-49 1h1m1 0h2m5 0h1m3 0h1m4 0h1m2 0h1m2 0h1m2 0h2m1 0h1m1 0h2m1 0h2m2 0h1m2 0h1m4 0h1m-46 1h2m2 0h2m3 0h1m1 0h2m3 0h2m3 0h4m1 0h2m4 0h6m1 0h1m3 0h2m1 0h1m-44 1h1m1 0h1m2 0h3m1 0h2m5 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h3m2 0h4m2 0h1m-46 1h4m1 0h1m1 0h3m1 0h4m5 0h2m11 0h1m2 0h3m4 0h1m1 0h1m-49 1h5m4 0h5m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m6 0h1m1 0h2m1 0h1m-48 1h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h4m1 0h1m1 0h2m3 0h1m4 0h1m2 0h1m1 0h5m2 0h1m3 0h1m2 0h1m-48 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h3m5 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m4 0h1m1 0h4m1 0h2m-49 1h3m1 0h3m1 0h1m1 0h2m3 0h3m1 0h2m1 0h3m8 0h1m2 0h2m2 0h1m1 0h1m3 0h1m1 0h1m-49 1h2m1 0h2m2 0h1m1 0h1m1 0h2m2 0h4m2 0h1m3 0h1m2 0h4m1 0h1m1 0h2m2 0h1m2 0h1m2 0h1m1 0h1m-48 1h3m1 0h5m1 0h4m1 0h1m2 0h1m1 0h8m3 0h1m2 0h11m3 0h1m-47 1h1m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1m4 0h1m3 0h3m1 0h4m1 0h1m3 0h2m3 0h2m-43 1h2m1 0h1m1 0h2m1 0h1m5 0h1m1 0h4m1 0h1m1 0h1m3 0h1m2 0h2m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m-49 1h1m1 0h3m3 0h1m1 0h1m2 0h1m1 0h1m1 0h2m3 0h1m3 0h2m2 0h2m1 0h1m1 0h2m2 0h2m3 0h1m2 0h1m-46 1h1m1 0h5m4 0h2m1 0h2m1 0h1m2 0h5m7 0h2m1 0h9m2 0h1m-45 1h1m7 0h4m1 0h1m3 0h1m1 0h1m3 0h4m1 0h2m1 0h1m2 0h4m3 0h1m-44 1h2m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m4 0h1m2 0h1m2 0h1m3 0h1m1 0h2m1 0h2m1 0h2m1 0h1m3 0h3m-48 1h3m3 0h1m7 0h1m2 0h4m2 0h7m12 0h1m1 0h1m1 0h1m-48 1h2m2 0h1m1 0h1m1 0h2m4 0h2m1 0h1m2 0h3m1 0h2m4 0h2m1 0h1m1 0h8m1 0h2m2 0h1m-49 1h3m1 0h1m2 0h1m3 0h2m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m4 0h2m1 0h1m2 0h1m-48 1h6m3 0h2m1 0h3m2 0h2m2 0h1m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h3m1 0h3m1 0h1m1 0h1m-48 1h1m5 0h1m1 0h1m1 0h2m3 0h1m2 0h1m3 0h3m1 0h1m2 0h1m1 0h2m2 0h1m5 0h1m2 0h1m2 0h1m-48 1h1m3 0h2m2 0h1m3 0h3m3 0h1m1 0h2m1 0h1m4 0h1m2 0h1m1 0h1m1 0h4m2 0h1m2 0h1m1 0h2m-48 1h1m1 0h3m2 0h1m1 0h1m2 0h1m2 0h1m2 0h1m4 0h4m1 0h5m1 0h1m5 0h1m3 0h1m1 0h1m-46 1h1m2 0h2m1 0h2m1 0h2m2 0h2m2 0h3m1 0h1m5 0h1m3 0h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m-49 1h4m1 0h1m1 0h1m1 0h1m2 0h1m5 0h1m2 0h1m2 0h2m2 0h3m1 0h2m6 0h1m1 0h2m3 0h1m-47 1h1m3 0h2m1 0h2m2 0h1m1 0h3m1 0h2m3 0h2m2 0h1m6 0h10m2 0h1m1 0h1m-48 1h3m3 0h1m2 0h4m2 0h1m1 0h2m1 0h2m1 0h1m1 0h4m2 0h3m8 0h1m3 0h2m-49 1h3m3 0h1m3 0h2m1 0h3m1 0h10m2 0h3m4 0h1m2 0h10m-41 1h2m1 0h2m1 0h1m7 0h1m3 0h3m1 0h2m1 0h1m1 0h3m2 0h1m3 0h2m1 0h1m-48 1h7m3 0h4m1 0h1m6 0h1m1 0h1m1 0h1m2 0h1m1 0h6m1 0h3m1 0h1m1 0h2m2 0h1m-49 1h1m5 0h1m1 0h3m4 0h1m2 0h1m2 0h2m3 0h1m1 0h6m1 0h1m2 0h3m3 0h2m1 0h1m-48 1h1m1 0h3m1 0h1m1 0h4m3 0h1m1 0h1m1 0h1m2 0h5m2 0h2m2 0h2m1 0h1m2 0h6m1 0h1m1 0h1m-49 1h1m1 0h3m1 0h1m1 0h1m4 0h4m4 0h2m5 0h4m9 0h5m1 0h2m-49 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h3m5 0h3m2 0h2m2 0h1m-46 1h1m5 0h1m3 0h3m1 0h2m1 0h2m9 0h1m1 0h1m1 0h2m1 0h1m6 0h1m1 0h2m2 0h1m-49 1h7m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m4 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h2m1 0h1m4 0h3"/></svg></div><div><h2>Ajude a manter o site</h2><p class="mut">O site é gratuito. Se ele ajudou você, uma doação por Pix cobre a hospedagem e o desenvolvimento. Aponte a câmera do app do seu banco para o QR code ou use o código abaixo.</p><textarea class="pixcode" id="pix" readonly aria-label="Pix copia e cola">00020101021126580014br.gov.bcb.pix0136517eb30f-fa0e-4f29-a680-6dc9912a1ce25204000053039865802BR5916ESCOLA DE MUSICA6006BRASIL62070503***63046BDC</textarea><button class="cp" id="cp" type="button">Copiar código Pix</button><p class="mut" id="cpm" role="status"></p></div></section>
 <script>
-const $=id=>document.getElementById(id);
-const S={tuba:'bb',clef:'bass',valves:3,acc:'b',tab:'study',w:60};
-try{Object.assign(S,JSON.parse(localStorage.getItem('tuba')||'{}'))}catch(e){}
-S.tab='study';
-// w = nota em "leitura transposta" (Dó4 = solta). Som real = w - T.
-const T=()=>S.tuba==='bb'?26:24;
-const LO=54,HI=84,PART=[60,67,72,76,79,84];
-const DOWN={0:[''],1:['2'],2:['1'],3:['12','3'],4:['23'],5:['13'],6:['123']};
-function conv(f){if(S.valves===4){if(f==='13')return'4';if(f==='123')return'24'}return f}
-function fingers(w){const out=[];for(const p of PART){const d=p-w;if(d>=0&&d<=6)for(const f of DOWN[d]){const c=conv(f);if(!out.includes(c))out.push(c)}}return out}
-const label=f=>f===''?'Solta':f.split('').join(' + ');
-const SH=['c','c#','d','d#','e','f','f#','g','g#','a','a#','b'],FL=['c','db','d','eb','e','f','f#','g','ab','a','bb','b'];
-const PT={c:'Dó',d:'Ré',e:'Mi',f:'Fá',g:'Sol',a:'Lá',b:'Si'};
-function spell(m){const n=(S.acc==='b'?FL:SH)[m%12],oct=Math.floor(m/12)-1,l=n[0],a=n.slice(1);return{l,a,oct,pt:PT[l]+(a==='b'?'♭':a==='#'?'♯':'')+oct}}
-const written=w=>S.clef==='bass'?w-T():w;
-const shown=w=>spell(written(w));
-
-function drawStaff(w){
-  const el=$('staff');el.innerHTML='';
-  if(!window.Vex){el.textContent='A pauta não carregou. Verifique a conexão.';return}
-  const F=Vex.Flow,r=new F.Renderer(el,F.Renderer.Backends.SVG);r.resize(250,210);
-  const ctx=r.getContext(),st=new F.Stave(15,55,220);st.addClef(S.clef).setContext(ctx).draw();
-  const n=shown(w),note=new F.StaveNote({clef:S.clef,keys:[n.l+n.a+'/'+n.oct],duration:'w',align_center:true});
-  if(n.a)note.addModifier(new F.Accidental(n.a));
-  F.Formatter.FormatAndDraw(ctx,st,[note]);
-}
-
-/* som */
-let ac;
-function play(w){
-  ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
-  const f=440*Math.pow(2,(w-T()-69)/12),t=ac.currentTime;
-  const amps=[0,.6,1,.8,.6,.45,.32,.22,.15,.1,.07,.05];
-  const o=ac.createOscillator();o.setPeriodicWave(ac.createPeriodicWave(new Float32Array(amps.length),Float32Array.from(amps)));o.frequency.value=f;
-  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(250,t);lp.frequency.linearRampToValueAtTime(Math.max(900,f*8),t+.15);
-  const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.45,t+.08);g.gain.setValueAtTime(.4,t+1.1);g.gain.linearRampToValueAtTime(0,t+1.4);
-  o.connect(lp).connect(g).connect(ac.destination);o.start(t);o.stop(t+1.45);
-}
-
-/* tuba 3D */
-let scene,cam,rend,tuba,pist=[],rot=-.25,tilt=.05;
-function init3d(){
-  const box=$('three');
-  try{rend=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){box.textContent='Seu aparelho não mostra 3D. Use o diagrama das válvulas abaixo.';return}
-  rend.setPixelRatio(Math.min(devicePixelRatio,2));box.appendChild(rend.domElement);
-  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(35,1,.1,100);
-  scene.add(new THREE.HemisphereLight(0xffffff,0x52422a,.9));
-  [[4,6,6,.8],[-6,2,4,.45],[0,3,-6,.5]].forEach(a=>{const d=new THREE.DirectionalLight(0xffffff,a[3]);d.position.set(a[0],a[1],a[2]);scene.add(d)});
-  let drag=null;const c=rend.domElement;
-  c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
-  c.onpointermove=e=>{if(!drag)return;rot+=(e.clientX-drag[0])*.01;tilt=Math.max(-.5,Math.min(.8,tilt+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];paint()};
-  c.onpointerup=c.onpointercancel=()=>drag=null;
-  new ResizeObserver(()=>{rend.setSize(box.clientWidth,box.clientHeight);cam.aspect=box.clientWidth/box.clientHeight;paint()}).observe(box);
-  build();
-}
-const mat=(c,m=.65,r=.3)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r,side:THREE.DoubleSide});
-function build(){
-  if(!scene)return;if(tuba)scene.remove(tuba);tuba=new THREE.Group();scene.add(tuba);pist=[];
-  const gold=mat(0xd6a62e),silver=mat(0xcfd5dc),V=(a)=>new THREE.Vector3(...a);
-  const add=(geo,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);tuba.add(o);return o};
-  const tube=(pts,r)=>{const c=new THREE.CatmullRomCurve3(pts.map(V));add(new THREE.TubeGeometry(c,120,r,20),gold);[0,1].forEach(t=>add(new THREE.SphereGeometry(r,16,12),gold,...c.getPoint(t).toArray()))};
-  // campana
-  const prof=[[.36,0],[.39,.5],[.45,1],[.58,1.45],[.8,1.8],[1.15,2.05],[1.3,2.1]].map(p=>new THREE.Vector2(...p));
-  add(new THREE.LatheGeometry(prof,56),gold,-.85,.55,-.25);
-  add(new THREE.TorusGeometry(1.3,.05,12,56),gold,-.85,2.65,-.25).rotation.x=Math.PI/2;
-  tube([[-.85,.6,-.25],[-.9,-1,-.2],[-.75,-2.1,-.1],[0,-2.55,0],[.85,-2.15,0],[1.1,-.9,0],[1.05,.6,-.1],[.55,1.2,-.25],[.1,.6,-.3],[0,-.9,-.3]],.34);
-  tube([[0,-.9,-.3],[-.15,-1.7,-.1],[.3,-1.9,.15],[.65,-1.3,.25],[.6,-.3,.3]],.2);
-  const n=S.valves,x0=-.45,gap=.42;
-  for(let i=0;i<n;i++){
-    const x=x0+i*gap;
-    add(new THREE.CylinderGeometry(.16,.16,1.35,24),silver,x,-.2,.75);
-    [-.9,.5].forEach(y=>add(new THREE.CylinderGeometry(.18,.18,.12,24),gold,x,y,.75));
-    const g=new THREE.Group();g.position.set(x,0,.75);tuba.add(g);
-    const stem=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.55,12),silver);stem.position.y=.8;g.add(stem);
-    const m=mat(0xf2f0e8,.1,.35),cap=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.12,24),m);cap.position.y=1.12;g.add(cap);
-    const cv=document.createElement('canvas');cv.width=cv.height=64;const k=cv.getContext('2d');
-    k.fillStyle='#17202b';k.beginPath();k.arc(32,32,28,0,7);k.fill();k.fillStyle='#fff';k.font='bold 40px sans-serif';k.textAlign='center';k.textBaseline='middle';k.fillText(i+1,32,35);
-    const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv)}));s.position.set(0,-.55,.22);s.scale.set(.3,.3,1);g.add(s);
-    pist.push({g,m,s});
-    tube([[x,-.8,.7],[x+.05,-1.25,.6],[x+.2,-1.25,.4],[x+.25,-.7,.35]],.07);
-  }
-  const end=x0+(n-1)*gap;
-  tube([[x0,.2,.75],[-.9,.35,.75],[-1.35,.7,.8],[-1.25,1.05,1.05]],.085);
-  tube([[end,-.55,.75],[end+.3,-.6,.55],[.6,-.3,.3]],.13);
-  const mp=add(new THREE.CylinderGeometry(.19,.07,.38,24),silver,-1.17,1.14,1.18);mp.rotation.set(.75,0,-.55);
-  setValves(current);
-}
-let current='';
-function setValves(f){
-  current=f;
-  pist.forEach((p,i)=>{const on=f.includes(String(i+1));p.g.position.y=on?-.27:0;p.s.position.y=on?-.28:-.55;p.m.color.set(on?0x1f7fc4:0xf2f0e8)});
-  paint();
-}
-function paint(){
-  if(!rend)return;tuba.rotation.set(tilt,rot,0);
-  const near=$('zoom').getAttribute('aria-pressed')==='true';
-  const d=(near?5.2:10)*Math.max(1,.85/(cam.aspect||1));
-  cam.position.set(0,near?.6:.1,d);cam.lookAt(0,near?.3:.05,0);cam.updateProjectionMatrix();rend.render(scene,cam);
-}
-
-/* válvulas 2D */
-let guess=new Set();
-const FN=['indicador','médio','anelar','mínimo'];
-function valvesUI(){
-  const quiz=S.tab==='quiz',f=quiz?[...guess].sort().join(''):fingers(S.w)[0];
-  $('valves').innerHTML=Array.from({length:S.valves},(_,i)=>`<div class="fg"><button class="v" data-v="${i+1}" ${quiz?`aria-pressed="${f.includes(i+1)}"`:''}>${i+1}</button>${FN[i]}</div>`).join('');
-  if(!quiz)$('valves').querySelectorAll('.v').forEach(b=>b.classList.toggle('on',f.includes(b.dataset.v)));
-  $('valves').querySelectorAll('.v').forEach(b=>b.onclick=()=>{if(S.tab!=='quiz')return;const v=b.dataset.v;guess.has(v)?guess.delete(v):guess.add(v);$('fb').textContent='';valvesUI()});
-  const alt=fingers(S.w).slice(1);
-  $('how').innerHTML=quiz?'Sua resposta: <b>'+label(f)+'</b>':'<b>'+label(f)+'</b>'+(alt.length?`<br><span class="mut">Alternativa: ${alt.map(label).join(' ou ')}</span>`:'');
-  setValves(f);
-}
-function show(w,sound){
-  S.w=Math.max(LO,Math.min(HI,w));
-  const quiz=S.tab==='quiz';
-  drawStaff(S.w);
-  $('name').textContent=quiz?'Qual é a digitação?':shown(S.w).pt;
-  $('sounds').textContent=quiz?'':`Som real: ${spell(S.w-T()).pt}`;
-  $('prev').hidden=$('next').hidden=quiz;
-  valvesUI();
-  document.querySelectorAll('#keys button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===S.w));
-  if(sound)play(S.w);
-}
-
-/* treino e curso */
-let hits=0,tries=0,pool=null,done=false;
-function nextQ(){
-  const all=pool||Array.from({length:HI-LO+1},(_,i)=>LO+i);let w;
-  do{w=all[Math.floor(Math.random()*all.length)]}while(all.length>1&&w===S.w);
-  guess.clear();done=false;$('fb').textContent='';show(w);
-}
-$('check').onclick=()=>{
-  const g=[...guess].sort().join(''),ok=fingers(S.w).includes(g);
-  if(!done){tries++;if(ok)hits++;done=true}
-  $('fb').textContent=ok?`Certo! ${shown(S.w).pt}: ${label(g)}.`:`Ainda não. ${shown(S.w).pt} se toca com: ${label(fingers(S.w)[0])}.`;
-  $('fb').style.color=ok?'var(--ok)':'var(--bad)';
-  $('score').textContent=`Acertos na primeira tentativa: ${hits} de ${tries}`;play(S.w);
-};
-$('skip').onclick=nextQ;
-const L=[
- ['1. Postura e sopro','Sente-se na ponta da cadeira, com a coluna reta, e leve o bocal até a boca (ajuste a tuba, não o pescoço). Inspire fundo pela boca e solte o ar contínuo, vibrando os lábios relaxados. Treine só com o bocal por alguns minutos.',[60]],
- ['2. Notas soltas','Sem apertar válvulas, o que muda a nota é a vibração dos lábios. Alterne as duas notas com quatro tempos cada.',[60,67]],
- ['3. Cinco primeiras notas','Suba e desça devagar. Aperte as válvulas até o fundo, com as pontas dos dedos curvadas.',[60,62,64,65,67]],
- ['4. Primeira escala','Complete a oitava. Na tuba em Si♭ esta é a escala real de Si♭ maior, e na tuba em Dó é a de Dó maior.',[60,62,64,65,67,69,71,72]],
- ['5. Descendo ao grave','Use mais ar e deixe os lábios mais soltos.',[60,59,57,55]],
- ['6. Cromática','Semitom por semitom, sem pressa, com o metrônomo em 60.',[60,61,62,63,64,65,66,67]],
- ['7. Região aguda','Só avance quando as anteriores estiverem firmes. Mais velocidade de ar, sem apertar o bocal.',[72,74,76,77,79]]];
-let li=0;
-function lesson(){
-  $('lessons').innerHTML=L.map((l,i)=>`<button aria-pressed="${i===li}" data-i="${i}">${l[0]}</button>`).join('');
-  $('lessons').querySelectorAll('button').forEach(b=>b.onclick=()=>{li=+b.dataset.i;lesson();show(L[li][2][0])});
-  const [,txt,ns]=L[li];
-  $('lesson').innerHTML=`<p style="margin:12px 0">${txt}</p><div class="row">${ns.map(w=>`<button data-w="${w}">${shown(w).pt}<br><span class="mut" style="color:inherit">${label(fingers(w)[0])}</span></button>`).join('')}</div><div class="row" style="margin-top:10px"><button id="seq">▶ Tocar exercício</button><button id="train">Treinar estas notas</button></div>`;
-  $('lesson').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>show(+b.dataset.w,true));
-  $('seq').onclick=()=>{stopSeq();ns.forEach((w,i)=>timers.push(setTimeout(()=>show(w,true),i*1500)))};
-  $('train').onclick=()=>go('quiz',ns.length>1?ns:null);
-}
-let timers=[];function stopSeq(){timers.forEach(clearTimeout);timers=[]}
-
-/* interface */
-const OPTS=[['tuba',[['bb','Tuba em Si♭'],['c','Tuba em Dó']]],['clef',[['bass','Clave de fá'],['treble','Clave de sol']]],['valves',[[3,'3 válvulas'],[4,'4 válvulas']]],['acc',[['b','♭'],['#','♯']]]];
-const TABS=[['study','Notas'],['chart','Tabela'],['quiz','Treino'],['course','Curso']];
-function ui(){
-  $('opts').innerHTML=OPTS.map(([k,v])=>`<div class="seg">${v.map(([x,t])=>`<button data-k="${k}" data-x="${x}" aria-pressed="${S[k]===x}">${t}</button>`).join('')}</div>`).join('');
-  $('opts').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=k==='valves'?+b.dataset.x:b.dataset.x;try{localStorage.setItem('tuba',JSON.stringify(S))}catch(e){}stopSeq();guess.clear();done=false;$('fb').textContent='';ui();if(k==='valves')build();show(S.w)});
-  $('tabs').innerHTML=TABS.map(([k,t])=>`<button data-t="${k}" aria-pressed="${S.tab===k}">${t}</button>`).join('');
-  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.t));
-  $('clefinfo').textContent=S.clef==='bass'?'Clave de fá: a nota escrita é o som real (leitura usada em orquestra).':S.tuba==='bb'?'Clave de sol: leitura transposta de banda para tuba em Si♭. O Dó escrito soa Si♭, duas oitavas e um tom abaixo.':'Clave de sol: leitura transposta, com o Dó escrito soando duas oitavas abaixo. É pouco comum em tuba em Dó, então confirme como são as partes do seu grupo.';
-  for(const [k] of TABS)$('v-'+k).hidden=S.tab!==k;
-  $('stage').hidden=S.tab==='chart';
-  const all=Array.from({length:HI-LO+1},(_,i)=>LO+i);
-  $('keys').innerHTML=all.map(w=>`<button data-w="${w}">${shown(w).pt}</button>`).join('');
-  $('keys').querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.w,true));
-  $('table').innerHTML=`<table><thead><tr><th>Nota escrita</th><th>Som real</th><th>Digitação</th><th>Alternativa</th></tr></thead><tbody>${all.map(w=>{const f=fingers(w);return`<tr tabindex="0" data-w="${w}"><td><b>${shown(w).pt}</b></td><td>${spell(w-T()).pt}</td><td>${label(f[0])}</td><td>${f.slice(1).map(label).join(' ou ')||'—'}</td></tr>`}).join('')}</tbody></table>`;
-  $('table').querySelectorAll('tbody tr').forEach(r=>{r.onclick=()=>{go('study');show(+r.dataset.w,true);scrollTo(0,0)};r.onkeydown=e=>{if(e.key==='Enter')r.click()}});
-  lesson();
-}
-function go(t,p){stopSeq();S.tab=t;pool=p||null;guess.clear();ui();t==='quiz'?nextQ():show(S.w)}
-$('play').onclick=()=>play(S.w);
-$('prev').onclick=()=>show(S.w-1,true);
-$('next').onclick=()=>show(S.w+1,true);
-$('zoom').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');paint()};
-if(window.THREE)init3d();else $('three').textContent='O modelo 3D não carregou. Use o diagrama abaixo.';
-ui();show(S.w);
+document.getElementById('cp').onclick=function(){var t=document.getElementById('pix'),m=document.getElementById('cpm');t.select();var ok=function(){m.textContent='Código copiado. Cole no app do seu banco.'},no=function(){m.textContent='Selecione o código acima e copie.'};
+try{navigator.clipboard.writeText(t.value).then(ok,no)}catch(e){no()}};
 </script>
+<p class="mut foot">Os sons são gerados no próprio aparelho e servem para treinar a digitação.</p>
+</main>
 </body>
 </html>
